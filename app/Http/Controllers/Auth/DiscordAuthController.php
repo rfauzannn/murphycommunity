@@ -35,8 +35,8 @@ class DiscordAuthController extends Controller
     ): RedirectResponse {
         try {
             $discordUser = Socialite::driver('discord')->user();
+
             $discordId = $discordUser->getId();
-            $role = $guildService->getWebsiteRole($discordId);
 
             if (!$discordId) {
                 return redirect()
@@ -44,6 +44,8 @@ class DiscordAuthController extends Controller
                     ->with('error', 'Identitas Discord tidak ditemukan.');
             }
 
+            $role = $guildService->getWebsiteRole($discordId);
+            
             if ($role === null) {
                 return redirect()->route('home')
                     ->with('error', 'Kamu harus bergabung dengan server Murphy terlebih dahulu.');
