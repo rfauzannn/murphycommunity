@@ -1,13 +1,6 @@
-import { Head } from '@inertiajs/react';
-import { useMemo, useState } from 'react';
-import {
-    Search,
-    Users,
-    Bot,
-    UserRound,
-    SlidersHorizontal,
-    RotateCcw,
-} from 'lucide-react';
+import { Head } from "@inertiajs/react";
+import { useMemo, useState } from "react";
+import { Search, Users, Bot, UserRound, SlidersHorizontal, RotateCcw } from "lucide-react";
 
 interface DiscordRole {
     id: string;
@@ -31,15 +24,11 @@ interface Props {
     error: string | null;
 }
 
-export default function MembersIndex({
-    members,
-    available,
-    error,
-}: Props) {
-    const [search, setSearch] = useState('');
-    const [accountFilter, setAccountFilter] = useState('all');
-    const [roleFilter, setRoleFilter] = useState('all');
-    const [sortOrder, setSortOrder] = useState('newest');
+export default function MembersIndex({ members, available, error }: Props) {
+    const [search, setSearch] = useState("");
+    const [accountFilter, setAccountFilter] = useState("all");
+    const [roleFilter, setRoleFilter] = useState("all");
+    const [sortOrder, setSortOrder] = useState("newest");
     const [currentPage, setCurrentPage] = useState(1);
 
     const perPage = 20;
@@ -53,8 +42,9 @@ export default function MembersIndex({
             });
         });
 
-        return Array.from(uniqueRoles, ([id, name]) => ({ id, name }))
-            .sort((a, b) => a.name.localeCompare(b.name));
+        return Array.from(uniqueRoles, ([id, name]) => ({ id, name })).sort((a, b) =>
+            a.name.localeCompare(b.name),
+        );
     }, [members]);
 
     const filteredMembers = useMemo(() => {
@@ -67,29 +57,22 @@ export default function MembersIndex({
                 member.id.includes(keyword);
 
             const matchesAccount =
-                accountFilter === 'all' ||
-                (accountFilter === 'bot' && member.is_bot) ||
-                (accountFilter === 'human' && !member.is_bot);
+                accountFilter === "all" ||
+                (accountFilter === "bot" && member.is_bot) ||
+                (accountFilter === "human" && !member.is_bot);
 
             const matchesRole =
-                roleFilter === 'all' ||
-                member.roles.some((role) => role.id === roleFilter);
+                roleFilter === "all" || member.roles.some((role) => role.id === roleFilter);
 
             return matchesSearch && matchesAccount && matchesRole;
         });
 
         result.sort((a, b) => {
-            const dateA = a.joined_at
-                ? new Date(a.joined_at).getTime()
-                : 0;
+            const dateA = a.joined_at ? new Date(a.joined_at).getTime() : 0;
 
-            const dateB = b.joined_at
-                ? new Date(b.joined_at).getTime()
-                : 0;
+            const dateB = b.joined_at ? new Date(b.joined_at).getTime() : 0;
 
-            return sortOrder === 'newest'
-                ? dateB - dateA
-                : dateA - dateB;
+            return sortOrder === "newest" ? dateB - dateA : dateA - dateB;
         });
 
         return result;
@@ -103,20 +86,20 @@ export default function MembersIndex({
     );
 
     const resetFilters = () => {
-        setSearch('');
-        setAccountFilter('all');
-        setRoleFilter('all');
-        setSortOrder('newest');
+        setSearch("");
+        setAccountFilter("all");
+        setRoleFilter("all");
+        setSortOrder("newest");
         setCurrentPage(1);
     };
 
     const formatDate = (date: string | null) => {
-        if (!date) return '-';
+        if (!date) return "-";
 
-        return new Date(date).toLocaleDateString('id-ID', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
+        return new Date(date).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
         });
     };
 
@@ -137,9 +120,7 @@ export default function MembersIndex({
                     </div>
 
                     <div className="mt-2">
-                        <h1 className="text-2xl font-bold text-slate-800">
-                            Manajemen Anggota
-                        </h1>
+                        <h1 className="text-2xl font-bold text-slate-800">Manajemen Anggota</h1>
                         <p className="mt-1 text-sm text-slate-500">
                             Kelola dan pantau anggota Discord Murphy Community.
                         </p>
@@ -150,15 +131,13 @@ export default function MembersIndex({
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div className="rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
                         <div className="flex items-center justify-between">
-                            <p className="text-sm text-slate-500">
-                                Total Anggota
-                            </p>
+                            <p className="text-sm text-slate-500">Total Anggota</p>
                             <div className="rounded-xl bg-slate-100 p-2.5 text-slate-600">
                                 <Users size={20} />
                             </div>
                         </div>
                         <h2 className="mt-3 text-3xl font-bold text-slate-800">
-                            {members.length.toLocaleString('id-ID')}
+                            {members.length.toLocaleString("id-ID")}
                         </h2>
                     </div>
 
@@ -170,7 +149,7 @@ export default function MembersIndex({
                             </div>
                         </div>
                         <h2 className="mt-3 text-3xl font-bold text-sky-600">
-                            {humanCount.toLocaleString('id-ID')}
+                            {humanCount.toLocaleString("id-ID")}
                         </h2>
                     </div>
 
@@ -182,7 +161,7 @@ export default function MembersIndex({
                             </div>
                         </div>
                         <h2 className="mt-3 text-3xl font-bold text-indigo-500">
-                            {botCount.toLocaleString('id-ID')}
+                            {botCount.toLocaleString("id-ID")}
                         </h2>
                     </div>
                 </div>
@@ -197,7 +176,8 @@ export default function MembersIndex({
                                     Daftar Anggota
                                 </h2>
                                 <p className="mt-1 text-sm text-slate-500">
-                                    {filteredMembers.length.toLocaleString('id-ID')} anggota ditemukan
+                                    {filteredMembers.length.toLocaleString("id-ID")} anggota
+                                    ditemukan
                                 </p>
                             </div>
 
@@ -293,7 +273,7 @@ export default function MembersIndex({
                     {/* API Status */}
                     {!available ? (
                         <div className="m-5 rounded-xl border border-red-100 bg-red-50 p-5 text-sm text-red-600">
-                            {error ?? 'Members API tidak tersedia.'}
+                            {error ?? "Members API tidak tersedia."}
                         </div>
                     ) : filteredMembers.length === 0 ? (
                         <div className="py-16 text-center">
@@ -350,12 +330,14 @@ export default function MembersIndex({
                                                 </td>
 
                                                 <td className="px-6 py-4">
-                                                    <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-                                                        member.is_bot
-                                                            ? 'bg-indigo-50 text-indigo-600'
-                                                            : 'bg-sky-50 text-sky-600'
-                                                    }`}>
-                                                        {member.is_bot ? 'Bot' : 'Member'}
+                                                    <span
+                                                        className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                                                            member.is_bot
+                                                                ? "bg-indigo-50 text-indigo-600"
+                                                                : "bg-sky-50 text-sky-600"
+                                                        }`}
+                                                    >
+                                                        {member.is_bot ? "Bot" : "Member"}
                                                     </span>
                                                 </td>
 
@@ -371,7 +353,9 @@ export default function MembersIndex({
                                                                 </span>
                                                             ))
                                                         ) : (
-                                                            <span className="text-xs text-slate-400">-</span>
+                                                            <span className="text-xs text-slate-400">
+                                                                -
+                                                            </span>
                                                         )}
                                                     </div>
                                                 </td>
@@ -388,12 +372,15 @@ export default function MembersIndex({
                             {/* Pagination */}
                             <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-5 py-4 sm:flex-row">
                                 <p className="text-xs text-slate-500">
-                                    Menampilkan{' '}
-                                    {((currentPage - 1) * perPage + 1).toLocaleString('id-ID')}
-                                    {' - '}
-                                    {Math.min(currentPage * perPage, filteredMembers.length).toLocaleString('id-ID')}
-                                    {' dari '}
-                                    {filteredMembers.length.toLocaleString('id-ID')} anggota
+                                    Menampilkan{" "}
+                                    {((currentPage - 1) * perPage + 1).toLocaleString("id-ID")}
+                                    {" - "}
+                                    {Math.min(
+                                        currentPage * perPage,
+                                        filteredMembers.length,
+                                    ).toLocaleString("id-ID")}
+                                    {" dari "}
+                                    {filteredMembers.length.toLocaleString("id-ID")} anggota
                                 </p>
 
                                 <div className="flex items-center gap-2">

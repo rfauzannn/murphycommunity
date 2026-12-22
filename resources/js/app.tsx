@@ -1,22 +1,20 @@
-import { createInertiaApp } from '@inertiajs/react';
-import type React from 'react';
-import { Toaster } from '@/components/ui/sonner';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { initializeTheme } from '@/hooks/use-appearance';
-import AppLayout from '@/layouts/app-layout';
-import SettingsLayout from '@/layouts/settings/layout';
-import AdminLayout from '@/layouts/admin-layout';
-import MurphyLayout from '@/layouts/murphy-layout';
+import { createInertiaApp } from "@inertiajs/react";
+import type React from "react";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { initializeTheme } from "@/hooks/use-appearance";
+import AppLayout from "@/layouts/app-layout";
+import SettingsLayout from "@/layouts/settings/layout";
+import AdminLayout from "@/layouts/admin-layout";
+import MurphyLayout from "@/layouts/murphy-layout";
 
-const appName = import.meta.env.VITE_APP_NAME || 'Murphy Community';
+const appName = import.meta.env.VITE_APP_NAME || "Murphy Community";
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
 
     resolve: async (name) => {
-        const pages = import.meta.glob<{ default: React.ComponentType<any> }>(
-            './pages/**/*.tsx',
-        );
+        const pages = import.meta.glob<{ default: React.ComponentType<any> }>("./pages/**/*.tsx");
 
         const page = pages[`./pages/${name}.tsx`];
 
@@ -31,10 +29,10 @@ void createInertiaApp({
 
     layout: (name) => {
         switch (true) {
-            case name.startsWith('admin/'):
+            case name.startsWith("admin/"):
                 return AdminLayout;
 
-            case name.startsWith('settings/'):
+            case name.startsWith("settings/"):
                 return [AppLayout, SettingsLayout];
 
             default:
@@ -54,7 +52,7 @@ void createInertiaApp({
     },
 
     progress: {
-        color: '#4B5563',
+        color: "#4B5563",
     },
 });
 

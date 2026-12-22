@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link } from "@inertiajs/react";
 
 interface Announcement {
     id: number;
@@ -16,16 +16,13 @@ interface Props {
     announcement: Announcement;
 }
 
-export default function AnnouncementShow({
-    announcement,
-}: Props) {
+export default function AnnouncementShow({ announcement }: Props) {
     return (
         <>
             <Head title={announcement.title} />
 
             <main className="min-h-screen px-6 py-32">
                 <article className="mx-auto max-w-4xl">
-
                     <Link
                         href="/announcements"
                         className="mb-8 inline-flex text-sm font-medium text-sky-500 hover:text-sky-700"
@@ -34,7 +31,6 @@ export default function AnnouncementShow({
                     </Link>
 
                     <div className="rounded-3xl border border-sky-100 bg-white/80 p-6 shadow-sm backdrop-blur-xl md:p-10">
-
                         <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-600">
                             {announcement.category}
                         </span>
@@ -47,9 +43,7 @@ export default function AnnouncementShow({
                             <span>{announcement.author}</span>
 
                             <span>
-                                {new Date(
-                                    announcement.published_at
-                                ).toLocaleDateString('id-ID')}
+                                {new Date(announcement.published_at).toLocaleDateString("id-ID")}
                             </span>
                         </div>
 
@@ -64,7 +58,6 @@ export default function AnnouncementShow({
                         <div className="mt-8 whitespace-pre-line leading-8 text-slate-600">
                             {announcement.content}
                         </div>
-
                     </div>
                 </article>
             </main>

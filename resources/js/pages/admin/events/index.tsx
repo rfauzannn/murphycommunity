@@ -1,5 +1,5 @@
-import { Head, router, useForm } from '@inertiajs/react';
-import { useState } from 'react';
+import { Head, router, useForm } from "@inertiajs/react";
+import { useState } from "react";
 import {
     CalendarDays,
     Plus,
@@ -14,15 +14,9 @@ import {
     ClipboardList,
     ListPlus,
     GripVertical,
-} from 'lucide-react';
+} from "lucide-react";
 
-type QuestionType =
-    | 'text'
-    | 'textarea'
-    | 'number'
-    | 'select'
-    | 'radio'
-    | 'checkbox';
+type QuestionType = "text" | "textarea" | "number" | "select" | "radio" | "checkbox";
 
 type QuestionForm = {
     id?: number;
@@ -45,7 +39,7 @@ type EventItem = {
     registration_opens_at: string | null;
     registration_closes_at: string | null;
     capacity: number | null;
-    status: 'draft' | 'published' | 'cancelled' | 'completed';
+    status: "draft" | "published" | "cancelled" | "completed";
     registration_open: boolean;
     requires_registration: boolean;
     registrations_count: number;
@@ -71,62 +65,58 @@ type Props = {
 };
 
 const emptyForm = {
-    title: '',
-    description: '',
+    title: "",
+    description: "",
     banner: null as File | null,
-    location: '',
-    starts_at: '',
-    ends_at: '',
-    registration_opens_at: '',
-    registration_closes_at: '',
-    capacity: '',
-    status: 'draft',
+    location: "",
+    starts_at: "",
+    ends_at: "",
+    registration_opens_at: "",
+    registration_closes_at: "",
+    capacity: "",
+    status: "draft",
     registration_open: true,
     requires_registration: false,
     questions: [] as QuestionForm[],
 };
 
-export default function EventsIndex({
-    events,
-    filters,
-    statistics,
-}: Props) {
+export default function EventsIndex({ events, filters, statistics }: Props) {
     const [modalOpen, setModalOpen] = useState(false);
     const [editingEvent, setEditingEvent] = useState<EventItem | null>(null);
-    const [search, setSearch] = useState(filters.search ?? '');
-    const [statusFilter, setStatusFilter] = useState(filters.status ?? '');
+    const [search, setSearch] = useState(filters.search ?? "");
+    const [statusFilter, setStatusFilter] = useState(filters.status ?? "");
 
     const form = useForm({ ...emptyForm });
 
     const inputClass =
-        'w-full rounded-xl border border-sky-100 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100';
+        "w-full rounded-xl border border-sky-100 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100";
 
     const formatDate = (date: string | null) => {
-        if (!date) return '-';
+        if (!date) return "-";
 
-        return new Date(date).toLocaleString('id-ID', {
-            dateStyle: 'medium',
-            timeStyle: 'short',
+        return new Date(date).toLocaleString("id-ID", {
+            dateStyle: "medium",
+            timeStyle: "short",
         });
     };
 
     const badgeClass = (status: string) => {
         const styles: Record<string, string> = {
-            published: 'bg-green-100 text-green-700',
-            draft: 'bg-gray-100 text-gray-600',
-            cancelled: 'bg-red-100 text-red-700',
-            completed: 'bg-blue-100 text-blue-700',
+            published: "bg-green-100 text-green-700",
+            draft: "bg-gray-100 text-gray-600",
+            cancelled: "bg-red-100 text-red-700",
+            completed: "bg-blue-100 text-blue-700",
         };
 
-        return styles[status] ?? 'bg-gray-100 text-gray-600';
+        return styles[status] ?? "bg-gray-100 text-gray-600";
     };
 
     const statusLabel = (status: string) => {
         const labels: Record<string, string> = {
-            published: 'Published',
-            draft: 'Draft',
-            cancelled: 'Cancelled',
-            completed: 'Completed',
+            published: "Published",
+            draft: "Draft",
+            cancelled: "Cancelled",
+            completed: "Completed",
         };
 
         return labels[status] ?? status;
@@ -145,16 +135,14 @@ export default function EventsIndex({
 
         form.setData({
             title: event.title,
-            description: event.description ?? '',
+            description: event.description ?? "",
             banner: null,
-            location: event.location ?? '',
-            starts_at: event.starts_at?.slice(0, 16) ?? '',
-            ends_at: event.ends_at?.slice(0, 16) ?? '',
-            registration_opens_at:
-                event.registration_opens_at?.slice(0, 16) ?? '',
-            registration_closes_at:
-                event.registration_closes_at?.slice(0, 16) ?? '',
-            capacity: event.capacity?.toString() ?? '',
+            location: event.location ?? "",
+            starts_at: event.starts_at?.slice(0, 16) ?? "",
+            ends_at: event.ends_at?.slice(0, 16) ?? "",
+            registration_opens_at: event.registration_opens_at?.slice(0, 16) ?? "",
+            registration_closes_at: event.registration_closes_at?.slice(0, 16) ?? "",
+            capacity: event.capacity?.toString() ?? "",
             status: event.status,
             registration_open: event.registration_open,
             requires_registration: event.requires_registration ?? false,
@@ -170,17 +158,14 @@ export default function EventsIndex({
 
     const addQuestion = () => {
         const newQuestion: QuestionForm = {
-            question: '',
-            type: 'text',
+            question: "",
+            type: "text",
             options: [],
             is_required: true,
             order: form.data.questions.length,
         };
 
-        form.setData('questions', [
-            ...form.data.questions,
-            newQuestion,
-        ]);
+        form.setData("questions", [...form.data.questions, newQuestion]);
     };
 
     const updateQuestion = (
@@ -195,7 +180,7 @@ export default function EventsIndex({
             [field]: value,
         };
 
-        form.setData('questions', updatedQuestions);
+        form.setData("questions", updatedQuestions);
     };
 
     const removeQuestion = (index: number) => {
@@ -206,28 +191,24 @@ export default function EventsIndex({
                 order,
             }));
 
-        form.setData('questions', updatedQuestions);
+        form.setData("questions", updatedQuestions);
     };
 
-    const updateQuestionType = (
-        index: number,
-        type: QuestionType,
-    ) => {
+    const updateQuestionType = (index: number, type: QuestionType) => {
         const updatedQuestions = [...form.data.questions];
 
         updatedQuestions[index] = {
             ...updatedQuestions[index],
             type,
-            options: ['select', 'radio', 'checkbox'].includes(type)
+            options: ["select", "radio", "checkbox"].includes(type)
                 ? updatedQuestions[index].options
                 : [],
         };
 
-        form.setData('questions', updatedQuestions);
+        form.setData("questions", updatedQuestions);
     };
 
-    const fieldError = (key: string) =>
-        (form.errors as Record<string, string | undefined>)[key];
+    const fieldError = (key: string) => (form.errors as Record<string, string | undefined>)[key];
 
     const submitForm = (e: React.FormEvent) => {
         e.preventDefault();
@@ -244,12 +225,12 @@ export default function EventsIndex({
         if (editingEvent) {
             form.transform((data) => ({
                 ...data,
-                _method: 'PUT',
+                _method: "PUT",
             }));
 
             form.post(`/admin/events/${editingEvent.id}`, options);
         } else {
-            form.post('/admin/events', options);
+            form.post("/admin/events", options);
         }
     };
 
@@ -261,17 +242,13 @@ export default function EventsIndex({
 
     const applyFilters = () => {
         router.get(
-            '/admin/events',
+            "/admin/events",
             { search, status: statusFilter },
             { preserveState: true, replace: true },
         );
     };
 
-    const optionTypes: QuestionType[] = [
-        'select',
-        'radio',
-        'checkbox',
-    ];
+    const optionTypes: QuestionType[] = ["select", "radio", "checkbox"];
 
     return (
         <>
@@ -280,9 +257,7 @@ export default function EventsIndex({
             <div className="space-y-6">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
-                        <h1 className="text-2xl font-bold text-slate-800">
-                            Event Management
-                        </h1>
+                        <h1 className="text-2xl font-bold text-slate-800">Event Management</h1>
                         <p className="mt-1 text-sm text-slate-500">
                             Kelola event dan pendaftaran komunitas Murphy.
                         </p>
@@ -301,28 +276,28 @@ export default function EventsIndex({
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     {[
                         {
-                            label: 'Total Event',
+                            label: "Total Event",
                             value: statistics.total,
                             icon: CalendarDays,
-                            color: 'bg-sky-100 text-sky-600',
+                            color: "bg-sky-100 text-sky-600",
                         },
                         {
-                            label: 'Published',
+                            label: "Published",
                             value: statistics.published,
                             icon: CalendarCheck,
-                            color: 'bg-green-100 text-green-600',
+                            color: "bg-green-100 text-green-600",
                         },
                         {
-                            label: 'Draft',
+                            label: "Draft",
                             value: statistics.draft,
                             icon: FileText,
-                            color: 'bg-amber-100 text-amber-600',
+                            color: "bg-amber-100 text-amber-600",
                         },
                         {
-                            label: 'Completed',
+                            label: "Completed",
                             value: statistics.completed,
                             icon: Users,
-                            color: 'bg-indigo-100 text-indigo-600',
+                            color: "bg-indigo-100 text-indigo-600",
                         },
                     ].map((item) => (
                         <div
@@ -331,9 +306,7 @@ export default function EventsIndex({
                         >
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <p className="text-sm text-slate-500">
-                                        {item.label}
-                                    </p>
+                                    <p className="text-sm text-slate-500">{item.label}</p>
                                     <p className="mt-2 text-2xl font-bold text-slate-800">
                                         {item.value}
                                     </p>
@@ -359,9 +332,7 @@ export default function EventsIndex({
                             <input
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                onKeyDown={(e) =>
-                                    e.key === 'Enter' && applyFilters()
-                                }
+                                onKeyDown={(e) => e.key === "Enter" && applyFilters()}
                                 placeholder="Cari nama event..."
                                 className={`${inputClass} pl-10`}
                             />
@@ -403,10 +374,7 @@ export default function EventsIndex({
                             <tbody className="divide-y divide-slate-100">
                                 {events.data.length > 0 ? (
                                     events.data.map((event) => (
-                                        <tr
-                                            key={event.id}
-                                            className="hover:bg-sky-50/40"
-                                        >
+                                        <tr key={event.id} className="hover:bg-sky-50/40">
                                             <td className="px-5 py-4">
                                                 <div className="flex items-center gap-3">
                                                     {event.banner ? (
@@ -427,7 +395,7 @@ export default function EventsIndex({
                                                         </p>
                                                         <p className="mt-1 text-xs text-slate-400">
                                                             {event.location ||
-                                                                'Lokasi belum ditentukan'}
+                                                                "Lokasi belum ditentukan"}
                                                         </p>
                                                     </div>
                                                 </div>
@@ -439,9 +407,7 @@ export default function EventsIndex({
 
                                             <td className="px-5 py-4 text-slate-600">
                                                 {event.registrations_count}
-                                                {event.capacity
-                                                    ? ` / ${event.capacity}`
-                                                    : ''}
+                                                {event.capacity ? ` / ${event.capacity}` : ""}
                                             </td>
 
                                             <td className="px-5 py-4">
@@ -457,19 +423,19 @@ export default function EventsIndex({
                                                     <span
                                                         className={`block text-xs font-semibold ${
                                                             event.registration_open
-                                                                ? 'text-green-600'
-                                                                : 'text-red-500'
+                                                                ? "text-green-600"
+                                                                : "text-red-500"
                                                         }`}
                                                     >
                                                         {event.registration_open
-                                                            ? 'Terbuka'
-                                                            : 'Ditutup'}
+                                                            ? "Terbuka"
+                                                            : "Ditutup"}
                                                     </span>
 
                                                     <span className="block text-xs text-slate-400">
                                                         {event.requires_registration
-                                                            ? 'Form aktif'
-                                                            : 'Tanpa formulir'}
+                                                            ? "Form aktif"
+                                                            : "Tanpa formulir"}
                                                     </span>
                                                 </div>
                                             </td>
@@ -489,9 +455,7 @@ export default function EventsIndex({
                                                     </button>
 
                                                     <button
-                                                        onClick={() =>
-                                                            openEditModal(event)
-                                                        }
+                                                        onClick={() => openEditModal(event)}
                                                         className="rounded-lg p-2 text-sky-600 hover:bg-sky-50"
                                                         title="Edit event"
                                                     >
@@ -499,9 +463,7 @@ export default function EventsIndex({
                                                     </button>
 
                                                     <button
-                                                        onClick={() =>
-                                                            deleteEvent(event)
-                                                        }
+                                                        onClick={() => deleteEvent(event)}
                                                         className="rounded-lg p-2 text-red-500 hover:bg-red-50"
                                                         title="Hapus event"
                                                     >
@@ -539,13 +501,11 @@ export default function EventsIndex({
                                 <button
                                     key={index}
                                     disabled={!link.url}
-                                    onClick={() =>
-                                        link.url && router.visit(link.url)
-                                    }
+                                    onClick={() => link.url && router.visit(link.url)}
                                     className={`rounded-lg px-3 py-2 text-xs ${
                                         link.active
-                                            ? 'bg-sky-500 text-white'
-                                            : 'bg-slate-50 text-slate-600 hover:bg-sky-50'
+                                            ? "bg-sky-500 text-white"
+                                            : "bg-slate-50 text-slate-600 hover:bg-sky-50"
                                     } disabled:opacity-40`}
                                     dangerouslySetInnerHTML={{
                                         __html: link.label,
@@ -564,9 +524,7 @@ export default function EventsIndex({
                         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-5">
                             <div>
                                 <h2 className="text-lg font-bold text-slate-800">
-                                    {editingEvent
-                                        ? 'Edit Event'
-                                        : 'Buat Event Baru'}
+                                    {editingEvent ? "Edit Event" : "Buat Event Baru"}
                                 </h2>
 
                                 <p className="mt-1 text-xs text-slate-400">
@@ -583,10 +541,7 @@ export default function EventsIndex({
                             </button>
                         </div>
 
-                        <form
-                            onSubmit={submitForm}
-                            className="space-y-6 p-6"
-                        >
+                        <form onSubmit={submitForm} className="space-y-6 p-6">
                             {/* Informasi Event */}
                             <div className="space-y-5">
                                 <h3 className="border-b border-slate-100 pb-3 text-sm font-bold text-slate-800">
@@ -600,9 +555,7 @@ export default function EventsIndex({
 
                                     <input
                                         value={form.data.title}
-                                        onChange={(e) =>
-                                            form.setData('title', e.target.value)
-                                        }
+                                        onChange={(e) => form.setData("title", e.target.value)}
                                         className={inputClass}
                                         placeholder="Contoh: Murphy Fun Match"
                                         required
@@ -623,10 +576,7 @@ export default function EventsIndex({
                                     <textarea
                                         value={form.data.description}
                                         onChange={(e) =>
-                                            form.setData(
-                                                'description',
-                                                e.target.value,
-                                            )
+                                            form.setData("description", e.target.value)
                                         }
                                         className={inputClass}
                                         rows={4}
@@ -649,7 +599,7 @@ export default function EventsIndex({
                                         <ImagePlus size={22} />
                                         <span>
                                             {form.data.banner?.name ||
-                                                'Pilih gambar banner (maks. 2 MB)'}
+                                                "Pilih gambar banner (maks. 2 MB)"}
                                         </span>
 
                                         <input
@@ -657,10 +607,7 @@ export default function EventsIndex({
                                             accept="image/*"
                                             className="hidden"
                                             onChange={(e) =>
-                                                form.setData(
-                                                    'banner',
-                                                    e.target.files?.[0] ?? null,
-                                                )
+                                                form.setData("banner", e.target.files?.[0] ?? null)
                                             }
                                         />
                                     </label>
@@ -679,12 +626,7 @@ export default function EventsIndex({
 
                                     <input
                                         value={form.data.location}
-                                        onChange={(e) =>
-                                            form.setData(
-                                                'location',
-                                                e.target.value,
-                                            )
-                                        }
+                                        onChange={(e) => form.setData("location", e.target.value)}
                                         className={inputClass}
                                         placeholder="Online / Discord / Lokasi acara"
                                     />
@@ -700,10 +642,7 @@ export default function EventsIndex({
                                             type="datetime-local"
                                             value={form.data.starts_at}
                                             onChange={(e) =>
-                                                form.setData(
-                                                    'starts_at',
-                                                    e.target.value,
-                                                )
+                                                form.setData("starts_at", e.target.value)
                                             }
                                             className={inputClass}
                                             required
@@ -725,10 +664,7 @@ export default function EventsIndex({
                                             type="datetime-local"
                                             value={form.data.ends_at}
                                             onChange={(e) =>
-                                                form.setData(
-                                                    'ends_at',
-                                                    e.target.value,
-                                                )
+                                                form.setData("ends_at", e.target.value)
                                             }
                                             className={inputClass}
                                         />
@@ -750,7 +686,7 @@ export default function EventsIndex({
                                             value={form.data.registration_opens_at}
                                             onChange={(e) =>
                                                 form.setData(
-                                                    'registration_opens_at',
+                                                    "registration_opens_at",
                                                     e.target.value,
                                                 )
                                             }
@@ -768,7 +704,7 @@ export default function EventsIndex({
                                             value={form.data.registration_closes_at}
                                             onChange={(e) =>
                                                 form.setData(
-                                                    'registration_closes_at',
+                                                    "registration_closes_at",
                                                     e.target.value,
                                                 )
                                             }
@@ -788,10 +724,7 @@ export default function EventsIndex({
                                             min="1"
                                             value={form.data.capacity}
                                             onChange={(e) =>
-                                                form.setData(
-                                                    'capacity',
-                                                    e.target.value,
-                                                )
+                                                form.setData("capacity", e.target.value)
                                             }
                                             className={inputClass}
                                             placeholder="Kosongkan jika tidak terbatas"
@@ -811,24 +744,13 @@ export default function EventsIndex({
 
                                         <select
                                             value={form.data.status}
-                                            onChange={(e) =>
-                                                form.setData(
-                                                    'status',
-                                                    e.target.value,
-                                                )
-                                            }
+                                            onChange={(e) => form.setData("status", e.target.value)}
                                             className={inputClass}
                                         >
                                             <option value="draft">Draft</option>
-                                            <option value="published">
-                                                Published
-                                            </option>
-                                            <option value="cancelled">
-                                                Cancelled
-                                            </option>
-                                            <option value="completed">
-                                                Completed
-                                            </option>
+                                            <option value="published">Published</option>
+                                            <option value="cancelled">Cancelled</option>
+                                            <option value="completed">Completed</option>
                                         </select>
                                     </div>
                                 </div>
@@ -838,10 +760,7 @@ export default function EventsIndex({
                                         type="checkbox"
                                         checked={form.data.registration_open}
                                         onChange={(e) =>
-                                            form.setData(
-                                                'registration_open',
-                                                e.target.checked,
-                                            )
+                                            form.setData("registration_open", e.target.checked)
                                         }
                                         className="h-4 w-4 rounded border-sky-300 text-sky-500"
                                     />
@@ -862,8 +781,8 @@ export default function EventsIndex({
                                         </h3>
 
                                         <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                                            Aktifkan jika peserta harus mengisi
-                                            formulir sebelum mengikuti event.
+                                            Aktifkan jika peserta harus mengisi formulir sebelum
+                                            mengikuti event.
                                         </p>
                                     </div>
                                 </div>
@@ -873,10 +792,7 @@ export default function EventsIndex({
                                         type="checkbox"
                                         checked={form.data.requires_registration}
                                         onChange={(e) =>
-                                            form.setData(
-                                                'requires_registration',
-                                                e.target.checked,
-                                            )
+                                            form.setData("requires_registration", e.target.checked)
                                         }
                                         className="h-5 w-5 rounded border-sky-300 text-sky-500 focus:ring-sky-200"
                                     />
@@ -891,9 +807,9 @@ export default function EventsIndex({
                                     </span>
                                 </label>
 
-                                {fieldError('requires_registration') && (
+                                {fieldError("requires_registration") && (
                                     <p className="mt-2 text-xs text-red-500">
-                                        {fieldError('requires_registration')}
+                                        {fieldError("requires_registration")}
                                     </p>
                                 )}
 
@@ -905,8 +821,7 @@ export default function EventsIndex({
                                                     Pertanyaan Formulir
                                                 </h4>
                                                 <p className="mt-1 text-xs text-slate-500">
-                                                    Buat pertanyaan yang harus
-                                                    dijawab peserta.
+                                                    Buat pertanyaan yang harus dijawab peserta.
                                                 </p>
                                             </div>
 
@@ -920,9 +835,9 @@ export default function EventsIndex({
                                             </button>
                                         </div>
 
-                                        {fieldError('questions') && (
+                                        {fieldError("questions") && (
                                             <p className="text-xs text-red-500">
-                                                {fieldError('questions')}
+                                                {fieldError("questions")}
                                             </p>
                                         )}
 
@@ -936,179 +851,158 @@ export default function EventsIndex({
                                                     Belum ada pertanyaan
                                                 </p>
                                                 <p className="mt-1 text-xs text-slate-400">
-                                                    Klik Tambah Pertanyaan untuk
-                                                    mulai membuat formulir.
+                                                    Klik Tambah Pertanyaan untuk mulai membuat
+                                                    formulir.
                                                 </p>
                                             </div>
                                         )}
 
-                                        {form.data.questions.map(
-                                            (question, index) => (
-                                                <div
-                                                    key={question.id ?? `new-${index}`}
-                                                    className="space-y-4 rounded-xl border border-slate-200 bg-white p-4"
-                                                >
-                                                    <div className="flex items-center justify-between">
-                                                        <div className="flex items-center gap-2 text-sm font-bold text-slate-700">
-                                                            <GripVertical
-                                                                size={17}
-                                                                className="text-slate-300"
-                                                            />
-                                                            Pertanyaan {index + 1}
-                                                        </div>
-
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                removeQuestion(index)
-                                                            }
-                                                            className="rounded-lg p-2 text-red-500 hover:bg-red-50"
-                                                            title="Hapus pertanyaan"
-                                                        >
-                                                            <Trash2 size={16} />
-                                                        </button>
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="mb-2 block text-xs font-semibold text-slate-600">
-                                                            Isi Pertanyaan *
-                                                        </label>
-
-                                                        <input
-                                                            value={question.question}
-                                                            onChange={(e) =>
-                                                                updateQuestion(
-                                                                    index,
-                                                                    'question',
-                                                                    e.target.value,
-                                                                )
-                                                            }
-                                                            className={inputClass}
-                                                            placeholder="Contoh: Masukkan nickname Discord kamu"
+                                        {form.data.questions.map((question, index) => (
+                                            <div
+                                                key={question.id ?? `new-${index}`}
+                                                className="space-y-4 rounded-xl border border-slate-200 bg-white p-4"
+                                            >
+                                                <div className="flex items-center justify-between">
+                                                    <div className="flex items-center gap-2 text-sm font-bold text-slate-700">
+                                                        <GripVertical
+                                                            size={17}
+                                                            className="text-slate-300"
                                                         />
-
-                                                        {fieldError(
-                                                            `questions.${index}.question`,
-                                                        ) && (
-                                                            <p className="mt-1 text-xs text-red-500">
-                                                                {fieldError(
-                                                                    `questions.${index}.question`,
-                                                                )}
-                                                            </p>
-                                                        )}
+                                                        Pertanyaan {index + 1}
                                                     </div>
 
-                                                    <div>
-                                                        <label className="mb-2 block text-xs font-semibold text-slate-600">
-                                                            Tipe Jawaban
-                                                        </label>
-
-                                                        <select
-                                                            value={question.type}
-                                                            onChange={(e) =>
-                                                                updateQuestionType(
-                                                                    index,
-                                                                    e.target.value as QuestionType,
-                                                                )
-                                                            }
-                                                            className={inputClass}
-                                                        >
-                                                            <option value="text">
-                                                                Teks Singkat
-                                                            </option>
-                                                            <option value="textarea">
-                                                                Paragraf
-                                                            </option>
-                                                            <option value="number">
-                                                                Angka
-                                                            </option>
-                                                            <option value="select">
-                                                                Dropdown
-                                                            </option>
-                                                            <option value="radio">
-                                                                Pilihan Tunggal
-                                                            </option>
-                                                            <option value="checkbox">
-                                                                Pilihan Jamak
-                                                            </option>
-                                                        </select>
-
-                                                        {fieldError(
-                                                            `questions.${index}.type`,
-                                                        ) && (
-                                                            <p className="mt-1 text-xs text-red-500">
-                                                                {fieldError(
-                                                                    `questions.${index}.type`,
-                                                                )}
-                                                            </p>
-                                                        )}
-                                                    </div>
-
-                                                    {optionTypes.includes(
-                                                        question.type,
-                                                    ) && (
-                                                        <div>
-                                                            <label className="mb-2 block text-xs font-semibold text-slate-600">
-                                                                Pilihan Jawaban *
-                                                            </label>
-
-                                                            <textarea
-                                                                value={question.options.join('\n')}
-                                                                onChange={(e) =>
-                                                                    updateQuestion(
-                                                                        index,
-                                                                        'options',
-                                                                        e.target.value
-                                                                            .split('\n')
-                                                                            .map((option) =>
-                                                                                option.trim(),
-                                                                            )
-                                                                            .filter(Boolean),
-                                                                    )
-                                                                }
-                                                                className={inputClass}
-                                                                rows={4}
-                                                                placeholder={
-                                                                    'Masukkan satu pilihan per baris\nContoh:\nMobile Legends\nValorant\nMinecraft'
-                                                                }
-                                                            />
-
-                                                            <p className="mt-1 text-xs text-slate-400">
-                                                                Pisahkan setiap
-                                                                pilihan dengan
-                                                                baris baru.
-                                                            </p>
-
-                                                            {fieldError(
-                                                                `questions.${index}.options`,
-                                                            ) && (
-                                                                <p className="mt-1 text-xs text-red-500">
-                                                                    {fieldError(
-                                                                        `questions.${index}.options`,
-                                                                    )}
-                                                                </p>
-                                                            )}
-                                                        </div>
-                                                    )}
-
-                                                    <label className="flex items-center gap-2 text-xs text-slate-600">
-                                                        <input
-                                                            type="checkbox"
-                                                            checked={question.is_required}
-                                                            onChange={(e) =>
-                                                                updateQuestion(
-                                                                    index,
-                                                                    'is_required',
-                                                                    e.target.checked,
-                                                                )
-                                                            }
-                                                            className="h-4 w-4 rounded border-sky-300 text-sky-500"
-                                                        />
-                                                        Wajib diisi oleh peserta
-                                                    </label>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => removeQuestion(index)}
+                                                        className="rounded-lg p-2 text-red-500 hover:bg-red-50"
+                                                        title="Hapus pertanyaan"
+                                                    >
+                                                        <Trash2 size={16} />
+                                                    </button>
                                                 </div>
-                                            ),
-                                        )}
+
+                                                <div>
+                                                    <label className="mb-2 block text-xs font-semibold text-slate-600">
+                                                        Isi Pertanyaan *
+                                                    </label>
+
+                                                    <input
+                                                        value={question.question}
+                                                        onChange={(e) =>
+                                                            updateQuestion(
+                                                                index,
+                                                                "question",
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className={inputClass}
+                                                        placeholder="Contoh: Masukkan nickname Discord kamu"
+                                                    />
+
+                                                    {fieldError(`questions.${index}.question`) && (
+                                                        <p className="mt-1 text-xs text-red-500">
+                                                            {fieldError(
+                                                                `questions.${index}.question`,
+                                                            )}
+                                                        </p>
+                                                    )}
+                                                </div>
+
+                                                <div>
+                                                    <label className="mb-2 block text-xs font-semibold text-slate-600">
+                                                        Tipe Jawaban
+                                                    </label>
+
+                                                    <select
+                                                        value={question.type}
+                                                        onChange={(e) =>
+                                                            updateQuestionType(
+                                                                index,
+                                                                e.target.value as QuestionType,
+                                                            )
+                                                        }
+                                                        className={inputClass}
+                                                    >
+                                                        <option value="text">Teks Singkat</option>
+                                                        <option value="textarea">Paragraf</option>
+                                                        <option value="number">Angka</option>
+                                                        <option value="select">Dropdown</option>
+                                                        <option value="radio">
+                                                            Pilihan Tunggal
+                                                        </option>
+                                                        <option value="checkbox">
+                                                            Pilihan Jamak
+                                                        </option>
+                                                    </select>
+
+                                                    {fieldError(`questions.${index}.type`) && (
+                                                        <p className="mt-1 text-xs text-red-500">
+                                                            {fieldError(`questions.${index}.type`)}
+                                                        </p>
+                                                    )}
+                                                </div>
+
+                                                {optionTypes.includes(question.type) && (
+                                                    <div>
+                                                        <label className="mb-2 block text-xs font-semibold text-slate-600">
+                                                            Pilihan Jawaban *
+                                                        </label>
+
+                                                        <textarea
+                                                            value={question.options.join("\n")}
+                                                            onChange={(e) =>
+                                                                updateQuestion(
+                                                                    index,
+                                                                    "options",
+                                                                    e.target.value
+                                                                        .split("\n")
+                                                                        .map((option) =>
+                                                                            option.trim(),
+                                                                        )
+                                                                        .filter(Boolean),
+                                                                )
+                                                            }
+                                                            className={inputClass}
+                                                            rows={4}
+                                                            placeholder={
+                                                                "Masukkan satu pilihan per baris\nContoh:\nMobile Legends\nValorant\nMinecraft"
+                                                            }
+                                                        />
+
+                                                        <p className="mt-1 text-xs text-slate-400">
+                                                            Pisahkan setiap pilihan dengan baris
+                                                            baru.
+                                                        </p>
+
+                                                        {fieldError(
+                                                            `questions.${index}.options`,
+                                                        ) && (
+                                                            <p className="mt-1 text-xs text-red-500">
+                                                                {fieldError(
+                                                                    `questions.${index}.options`,
+                                                                )}
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                )}
+
+                                                <label className="flex items-center gap-2 text-xs text-slate-600">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={question.is_required}
+                                                        onChange={(e) =>
+                                                            updateQuestion(
+                                                                index,
+                                                                "is_required",
+                                                                e.target.checked,
+                                                            )
+                                                        }
+                                                        className="h-4 w-4 rounded border-sky-300 text-sky-500"
+                                                    />
+                                                    Wajib diisi oleh peserta
+                                                </label>
+                                            </div>
+                                        ))}
                                     </div>
                                 )}
                             </div>
@@ -1129,10 +1023,10 @@ export default function EventsIndex({
                                     className="rounded-xl bg-sky-500 px-6 py-2.5 text-sm font-semibold text-white hover:bg-sky-600 disabled:opacity-50"
                                 >
                                     {form.processing
-                                        ? 'Menyimpan...'
+                                        ? "Menyimpan..."
                                         : editingEvent
-                                          ? 'Simpan Perubahan'
-                                          : 'Buat Event'}
+                                          ? "Simpan Perubahan"
+                                          : "Buat Event"}
                                 </button>
                             </div>
                         </form>

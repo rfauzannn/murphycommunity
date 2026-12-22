@@ -1,11 +1,9 @@
-import { Link, usePage } from '@inertiajs/react';
-import { useState } from 'react';
+import { Link, usePage } from "@inertiajs/react";
+import { useState } from "react";
 
-const discordInvite = 'https://discord.gg/mU33xUbyf7';
+const discordInvite = "https://discord.gg/mU33xUbyf7";
 
-const navigation = [
-    { label: 'Form Center', href: '/forms' },
-];
+const navigation = [{ label: "Form Center", href: "/forms" }];
 
 interface AuthUser {
     name: string;
@@ -34,11 +32,7 @@ function DiscordMark() {
     );
 }
 
-export default function MurphyLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
+export default function MurphyLayout({ children }: { children: React.ReactNode }) {
     const { auth } = usePage<SharedProps>().props;
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -138,7 +132,7 @@ export default function MurphyLayout({
                         aria-label="Toggle navigation"
                         aria-expanded={menuOpen}
                     >
-                        {menuOpen ? '✕' : '☰'}
+                        {menuOpen ? "✕" : "☰"}
                     </button>
                 </nav>
 
@@ -209,29 +203,19 @@ export default function MurphyLayout({
             </header>
 
             {/* PAGE CONTENT */}
-            <div className="min-h-screen">
-                {children}
-            </div>
+            <div className="min-h-screen">{children}</div>
 
             {/* FOOTER */}
             <footer className="border-t border-sky-100 bg-white/50 px-6 py-12 backdrop-blur-xl">
                 <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-7 md:flex-row">
                     <div className="text-center md:text-left">
-                        <h3 className="text-xl font-extrabold text-sky-700">
-                            Murphy Community
-                        </h3>
-                        <p className="mt-2 text-xs text-slate-500">
-                            Your place, your people.
-                        </p>
+                        <h3 className="text-xl font-extrabold text-sky-700">Murphy Community</h3>
+                        <p className="mt-2 text-xs text-slate-500">Your place, your people.</p>
                     </div>
 
                     <div className="flex flex-wrap justify-center gap-6 text-xs font-semibold text-slate-500">
                         {navigation.map((item) => (
-                            <Link
-                                key={item.label}
-                                href={item.href}
-                                className="hover:text-sky-500"
-                            >
+                            <Link key={item.label} href={item.href} className="hover:text-sky-500">
                                 {item.label}
                             </Link>
                         ))}

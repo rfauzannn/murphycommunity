@@ -1,5 +1,5 @@
-import { Head, Link, useForm } from '@inertiajs/react';
-import { FormEvent } from 'react';
+import { Head, Link, useForm } from "@inertiajs/react";
+import { FormEvent } from "react";
 import {
     CalendarDays,
     Clock,
@@ -9,12 +9,12 @@ import {
     Cloud,
     CheckCircle2,
     AlertCircle,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface EventQuestion {
     id: number;
     question: string;
-    type: 'text' | 'textarea' | 'number' | 'select' | 'radio' | 'checkbox';
+    type: "text" | "textarea" | "number" | "select" | "radio" | "checkbox";
     options: string[];
     is_required: boolean;
 }
@@ -42,17 +42,13 @@ interface Props {
     isAuthenticated: boolean;
     userRegistration: {
         id: number;
-        status: 'pending' | 'approved' | 'rejected';
+        status: "pending" | "approved" | "rejected";
     } | null;
 }
 
 type AnswerValue = string | string[];
 
-export default function EventShow({
-    event,
-    isAuthenticated,
-    userRegistration,
-}: Props) {
+export default function EventShow({ event, isAuthenticated, userRegistration }: Props) {
     const { data, setData, post, processing, errors } = useForm<{
         answers: Record<number, AnswerValue>;
     }>({
@@ -60,30 +56,29 @@ export default function EventShow({
     });
 
     const formatDate = (date: string | null) => {
-        if (!date) return 'Belum ditentukan';
+        if (!date) return "Belum ditentukan";
 
-        return new Date(date).toLocaleDateString('id-ID', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
+        return new Date(date).toLocaleDateString("id-ID", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
         });
     };
 
     const formatTime = (date: string | null) => {
-        if (!date) return '';
+        if (!date) return "";
 
-        return new Date(date).toLocaleTimeString('id-ID', {
-            hour: '2-digit',
-            minute: '2-digit',
-        }) + ' WIB';
+        return (
+            new Date(date).toLocaleTimeString("id-ID", {
+                hour: "2-digit",
+                minute: "2-digit",
+            }) + " WIB"
+        );
     };
 
-    const updateAnswer = (
-        questionId: number,
-        value: AnswerValue
-    ) => {
-        setData('answers', {
+    const updateAnswer = (questionId: number, value: AnswerValue) => {
+        setData("answers", {
             ...data.answers,
             [questionId]: value,
         });
@@ -98,9 +93,9 @@ export default function EventShow({
     };
 
     const statusLabel = {
-        pending: 'Menunggu Persetujuan',
-        approved: 'Pendaftaran Disetujui',
-        rejected: 'Pendaftaran Ditolak',
+        pending: "Menunggu Persetujuan",
+        approved: "Pendaftaran Disetujui",
+        rejected: "Pendaftaran Ditolak",
     };
 
     return (
@@ -109,7 +104,6 @@ export default function EventShow({
 
             <main className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-blue-100 px-5 py-12 md:px-8">
                 <div className="mx-auto max-w-5xl">
-
                     {/* Back Button */}
                     <Link
                         href="/#events"
@@ -129,10 +123,7 @@ export default function EventShow({
                                     className="h-full w-full object-cover"
                                 />
                             ) : (
-                                <Cloud
-                                    size={100}
-                                    className="text-white/80"
-                                />
+                                <Cloud size={100} className="text-white/80" />
                             )}
 
                             <div className="absolute inset-0 bg-gradient-to-t from-sky-950/50 via-transparent to-transparent" />
@@ -162,14 +153,14 @@ export default function EventShow({
                                 value={
                                     event.starts_at
                                         ? formatTime(event.starts_at)
-                                        : 'Belum ditentukan'
+                                        : "Belum ditentukan"
                                 }
                             />
 
                             <InfoItem
                                 icon={<MapPin size={20} />}
                                 label="Lokasi"
-                                value={event.location || 'Belum ditentukan'}
+                                value={event.location || "Belum ditentukan"}
                             />
 
                             <InfoItem
@@ -183,7 +174,7 @@ export default function EventShow({
                                 label="Sisa Kuota"
                                 value={
                                     event.remaining_capacity === null
-                                        ? 'Tidak terbatas'
+                                        ? "Tidak terbatas"
                                         : `${event.remaining_capacity} slot`
                                 }
                             />
@@ -192,12 +183,10 @@ export default function EventShow({
 
                     {/* Event Description */}
                     <section className="mt-8 rounded-3xl border border-white/80 bg-white/60 p-7 shadow-lg shadow-sky-100/40 backdrop-blur-xl md:p-9">
-                        <h2 className="text-xl font-extrabold text-sky-950">
-                            Tentang Event
-                        </h2>
+                        <h2 className="text-xl font-extrabold text-sky-950">Tentang Event</h2>
 
                         <div className="mt-4 whitespace-pre-line text-sm leading-8 text-slate-600">
-                            {event.description || 'Belum ada deskripsi event.'}
+                            {event.description || "Belum ada deskripsi event."}
                         </div>
                     </section>
 
@@ -216,26 +205,23 @@ export default function EventShow({
                             </h2>
 
                             <p className="mt-2 text-sm leading-7 text-slate-500">
-                                Lengkapi formulir berikut untuk bergabung
-                                dalam kegiatan Murphy Community.
+                                Lengkapi formulir berikut untuk bergabung dalam kegiatan Murphy
+                                Community.
                             </p>
                         </div>
 
                         <div className="mt-7">
                             {!isAuthenticated ? (
                                 <div className="rounded-2xl border border-sky-100 bg-sky-50/80 p-6 text-center">
-                                    <AlertCircle
-                                        size={32}
-                                        className="mx-auto text-sky-500"
-                                    />
+                                    <AlertCircle size={32} className="mx-auto text-sky-500" />
 
                                     <h3 className="mt-3 font-bold text-sky-950">
                                         Login Diperlukan
                                     </h3>
 
                                     <p className="mt-2 text-sm text-slate-500">
-                                        Silakan login menggunakan akun Discord
-                                        sebelum mendaftar event.
+                                        Silakan login menggunakan akun Discord sebelum mendaftar
+                                        event.
                                     </p>
 
                                     <a
@@ -247,18 +233,14 @@ export default function EventShow({
                                 </div>
                             ) : userRegistration ? (
                                 <div className="rounded-2xl border border-sky-100 bg-sky-50/80 p-6 text-center">
-                                    <CheckCircle2
-                                        size={35}
-                                        className="mx-auto text-sky-500"
-                                    />
+                                    <CheckCircle2 size={35} className="mx-auto text-sky-500" />
 
                                     <h3 className="mt-3 font-bold text-sky-950">
                                         {statusLabel[userRegistration.status]}
                                     </h3>
 
                                     <p className="mt-2 text-sm text-slate-500">
-                                        Kamu sudah mengirimkan pendaftaran
-                                        untuk event ini.
+                                        Kamu sudah mengirimkan pendaftaran untuk event ini.
                                     </p>
 
                                     <span className="mt-4 inline-block rounded-full bg-white px-4 py-2 text-xs font-bold uppercase text-sky-700">
@@ -267,49 +249,41 @@ export default function EventShow({
                                 </div>
                             ) : !event.registration_available ? (
                                 <div className="rounded-2xl border border-amber-100 bg-amber-50 p-6 text-center">
-                                    <AlertCircle
-                                        size={32}
-                                        className="mx-auto text-amber-500"
-                                    />
+                                    <AlertCircle size={32} className="mx-auto text-amber-500" />
 
                                     <h3 className="mt-3 font-bold text-amber-900">
                                         Pendaftaran Tidak Tersedia
                                     </h3>
 
                                     <p className="mt-2 text-sm text-amber-700">
-                                        Pendaftaran event belum dibuka,
-                                        sudah ditutup, atau kuota telah penuh.
+                                        Pendaftaran event belum dibuka, sudah ditutup, atau kuota
+                                        telah penuh.
                                     </p>
                                 </div>
                             ) : (
-                                <form
-                                    onSubmit={handleSubmit}
-                                    className="space-y-6"
-                                >
+                                <form onSubmit={handleSubmit} className="space-y-6">
                                     {event.questions.length > 0 ? (
                                         event.questions.map((question, index) => (
                                             <div key={question.id}>
                                                 <label className="mb-3 block text-sm font-bold text-sky-950">
                                                     {index + 1}. {question.question}
-
                                                     {question.is_required && (
-                                                        <span className="ml-1 text-red-500">
-                                                            *
-                                                        </span>
+                                                        <span className="ml-1 text-red-500">*</span>
                                                     )}
                                                 </label>
 
-                                                {question.type === 'text' && (
+                                                {question.type === "text" && (
                                                     <input
                                                         type="text"
                                                         required={question.is_required}
                                                         value={
-                                                            (data.answers[question.id] as string) || ''
+                                                            (data.answers[question.id] as string) ||
+                                                            ""
                                                         }
                                                         onChange={(e) =>
                                                             updateAnswer(
                                                                 question.id,
-                                                                e.target.value
+                                                                e.target.value,
                                                             )
                                                         }
                                                         className="w-full rounded-xl border border-sky-100 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
@@ -317,17 +291,18 @@ export default function EventShow({
                                                     />
                                                 )}
 
-                                                {question.type === 'textarea' && (
+                                                {question.type === "textarea" && (
                                                     <textarea
                                                         required={question.is_required}
                                                         rows={4}
                                                         value={
-                                                            (data.answers[question.id] as string) || ''
+                                                            (data.answers[question.id] as string) ||
+                                                            ""
                                                         }
                                                         onChange={(e) =>
                                                             updateAnswer(
                                                                 question.id,
-                                                                e.target.value
+                                                                e.target.value,
                                                             )
                                                         }
                                                         className="w-full rounded-xl border border-sky-100 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
@@ -335,17 +310,18 @@ export default function EventShow({
                                                     />
                                                 )}
 
-                                                {question.type === 'number' && (
+                                                {question.type === "number" && (
                                                     <input
                                                         type="number"
                                                         required={question.is_required}
                                                         value={
-                                                            (data.answers[question.id] as string) || ''
+                                                            (data.answers[question.id] as string) ||
+                                                            ""
                                                         }
                                                         onChange={(e) =>
                                                             updateAnswer(
                                                                 question.id,
-                                                                e.target.value
+                                                                e.target.value,
                                                             )
                                                         }
                                                         className="w-full rounded-xl border border-sky-100 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
@@ -353,36 +329,32 @@ export default function EventShow({
                                                     />
                                                 )}
 
-                                                {question.type === 'select' && (
+                                                {question.type === "select" && (
                                                     <select
                                                         required={question.is_required}
                                                         value={
-                                                            (data.answers[question.id] as string) || ''
+                                                            (data.answers[question.id] as string) ||
+                                                            ""
                                                         }
                                                         onChange={(e) =>
                                                             updateAnswer(
                                                                 question.id,
-                                                                e.target.value
+                                                                e.target.value,
                                                             )
                                                         }
                                                         className="w-full rounded-xl border border-sky-100 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none focus:border-sky-400"
                                                     >
-                                                        <option value="">
-                                                            Pilih jawaban
-                                                        </option>
+                                                        <option value="">Pilih jawaban</option>
 
                                                         {question.options.map((option) => (
-                                                            <option
-                                                                key={option}
-                                                                value={option}
-                                                            >
+                                                            <option key={option} value={option}>
                                                                 {option}
                                                             </option>
                                                         ))}
                                                     </select>
                                                 )}
 
-                                                {question.type === 'radio' && (
+                                                {question.type === "radio" && (
                                                     <div className="space-y-3">
                                                         {question.options.map((option) => (
                                                             <label
@@ -397,12 +369,14 @@ export default function EventShow({
                                                                         !data.answers[question.id]
                                                                     }
                                                                     checked={
-                                                                        data.answers[question.id] === option
+                                                                        data.answers[
+                                                                            question.id
+                                                                        ] === option
                                                                     }
                                                                     onChange={() =>
                                                                         updateAnswer(
                                                                             question.id,
-                                                                            option
+                                                                            option,
                                                                         )
                                                                     }
                                                                     className="accent-sky-500"
@@ -414,11 +388,13 @@ export default function EventShow({
                                                     </div>
                                                 )}
 
-                                                {question.type === 'checkbox' && (
+                                                {question.type === "checkbox" && (
                                                     <div className="space-y-3">
                                                         {question.options.map((option) => {
                                                             const selected =
-                                                                (data.answers[question.id] as string[]) || [];
+                                                                (data.answers[
+                                                                    question.id
+                                                                ] as string[]) || [];
 
                                                             return (
                                                                 <label
@@ -427,17 +403,25 @@ export default function EventShow({
                                                                 >
                                                                     <input
                                                                         type="checkbox"
-                                                                        checked={selected.includes(option)}
+                                                                        checked={selected.includes(
+                                                                            option,
+                                                                        )}
                                                                         onChange={(e) => {
-                                                                            const updated = e.target.checked
-                                                                                ? [...selected, option]
+                                                                            const updated = e.target
+                                                                                .checked
+                                                                                ? [
+                                                                                      ...selected,
+                                                                                      option,
+                                                                                  ]
                                                                                 : selected.filter(
-                                                                                    (item) => item !== option
-                                                                                );
+                                                                                      (item) =>
+                                                                                          item !==
+                                                                                          option,
+                                                                                  );
 
                                                                             updateAnswer(
                                                                                 question.id,
-                                                                                updated
+                                                                                updated,
                                                                             );
                                                                         }}
                                                                         className="h-4 w-4 accent-sky-500"
@@ -450,17 +434,22 @@ export default function EventShow({
                                                     </div>
                                                 )}
 
-                                                {errors[`answers.${question.id}` as keyof typeof errors] && (
+                                                {errors[
+                                                    `answers.${question.id}` as keyof typeof errors
+                                                ] && (
                                                     <p className="mt-2 text-xs text-red-500">
-                                                        {errors[`answers.${question.id}` as keyof typeof errors]}
+                                                        {
+                                                            errors[
+                                                                `answers.${question.id}` as keyof typeof errors
+                                                            ]
+                                                        }
                                                     </p>
                                                 )}
                                             </div>
                                         ))
                                     ) : (
                                         <p className="rounded-xl bg-sky-50 p-5 text-sm text-sky-700">
-                                            Belum ada pertanyaan pendaftaran
-                                            untuk event ini.
+                                            Belum ada pertanyaan pendaftaran untuk event ini.
                                         </p>
                                     )}
 
@@ -482,13 +471,13 @@ export default function EventShow({
                                         className="w-full rounded-xl bg-gradient-to-r from-sky-500 to-blue-500 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-sky-200 transition hover:-translate-y-0.5 hover:from-sky-600 hover:to-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         {processing
-                                            ? 'Mengirim Pendaftaran...'
-                                            : 'Daftar Event Sekarang'}
+                                            ? "Mengirim Pendaftaran..."
+                                            : "Daftar Event Sekarang"}
                                     </button>
 
                                     <p className="text-center text-xs text-slate-400">
-                                        Pendaftaran akan menunggu persetujuan
-                                        admin Murphy Community.
+                                        Pendaftaran akan menunggu persetujuan admin Murphy
+                                        Community.
                                     </p>
                                 </form>
                             )}
@@ -497,8 +486,8 @@ export default function EventShow({
 
                     {/* Footer */}
                     <div className="py-10 text-center text-xs text-slate-400">
-                        © {new Date().getFullYear()} Murphy Community.
-                        Made with care for our community.
+                        © {new Date().getFullYear()} Murphy Community. Made with care for our
+                        community.
                     </div>
                 </div>
             </main>
@@ -506,29 +495,15 @@ export default function EventShow({
     );
 }
 
-function InfoItem({
-    icon,
-    label,
-    value,
-}: {
-    icon: React.ReactNode;
-    label: string;
-    value: string;
-}) {
+function InfoItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
     return (
         <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-sky-100 p-3 text-sky-600">
-                {icon}
-            </div>
+            <div className="rounded-xl bg-sky-100 p-3 text-sky-600">{icon}</div>
 
             <div className="min-w-0">
-                <p className="text-xs font-medium text-slate-400">
-                    {label}
-                </p>
+                <p className="text-xs font-medium text-slate-400">{label}</p>
 
-                <p className="mt-1 break-words text-sm font-bold text-sky-950">
-                    {value}
-                </p>
+                <p className="mt-1 break-words text-sm font-bold text-sky-950">{value}</p>
             </div>
         </div>
     );

@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link } from "@inertiajs/react";
 
 interface Announcement {
     id: number;
@@ -26,34 +26,27 @@ interface Props {
     };
 }
 
-export default function AnnouncementIndex({
-    announcements,
-}: Props) {
+export default function AnnouncementIndex({ announcements }: Props) {
     return (
         <>
             <Head title="Announcements" />
 
             <main className="min-h-screen px-6 py-32">
                 <div className="mx-auto max-w-6xl">
-
                     <div className="mb-12 text-center">
                         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sky-500">
                             Murphy Community
                         </p>
 
-                        <h1 className="text-4xl font-bold text-slate-800">
-                            Announcements
-                        </h1>
+                        <h1 className="text-4xl font-bold text-slate-800">Announcements</h1>
 
                         <p className="mt-3 text-slate-500">
-                            Stay updated with the latest news
-                            and announcements from Murphy.
+                            Stay updated with the latest news and announcements from Murphy.
                         </p>
                     </div>
 
                     {announcements.data.length > 0 ? (
                         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
                             {announcements.data.map((item) => (
                                 <Link
                                     key={item.id}
@@ -69,7 +62,6 @@ export default function AnnouncementIndex({
                                     )}
 
                                     <div className="p-6">
-
                                         <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-600">
                                             {item.category}
                                         </span>
@@ -86,16 +78,14 @@ export default function AnnouncementIndex({
                                             <span>{item.author}</span>
 
                                             <span>
-                                                {new Date(
-                                                    item.published_at
-                                                ).toLocaleDateString('id-ID')}
+                                                {new Date(item.published_at).toLocaleDateString(
+                                                    "id-ID",
+                                                )}
                                             </span>
                                         </div>
-
                                     </div>
                                 </Link>
                             ))}
-
                         </div>
                     ) : (
                         <div className="rounded-2xl border border-sky-100 bg-white/70 p-12 text-center">
@@ -103,9 +93,7 @@ export default function AnnouncementIndex({
                                 No announcements yet
                             </h2>
 
-                            <p className="mt-2 text-slate-500">
-                                Stay tuned for upcoming updates!
-                            </p>
+                            <p className="mt-2 text-slate-500">Stay tuned for upcoming updates!</p>
                         </div>
                     )}
 
@@ -114,24 +102,19 @@ export default function AnnouncementIndex({
                         {announcements.links.map((link, index) => (
                             <Link
                                 key={index}
-                                href={link.url ?? '#'}
+                                href={link.url ?? "#"}
                                 preserveScroll
                                 className={`rounded-lg px-4 py-2 text-sm ${
                                     link.active
-                                        ? 'bg-sky-500 text-white'
-                                        : 'bg-white text-slate-600 hover:bg-sky-50'
-                                } ${
-                                    !link.url
-                                        ? 'pointer-events-none opacity-40'
-                                        : ''
-                                }`}
+                                        ? "bg-sky-500 text-white"
+                                        : "bg-white text-slate-600 hover:bg-sky-50"
+                                } ${!link.url ? "pointer-events-none opacity-40" : ""}`}
                                 dangerouslySetInnerHTML={{
                                     __html: link.label,
                                 }}
                             />
                         ))}
                     </div>
-
                 </div>
             </main>
         </>

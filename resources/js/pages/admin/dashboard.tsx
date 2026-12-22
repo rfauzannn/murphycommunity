@@ -1,12 +1,4 @@
-
-import {
-    Users,
-    Bot,
-    UserRound,
-    Activity,
-    Headphones,
-    TrendingUp,
-} from 'lucide-react';
+import { Users, Bot, UserRound, Activity, Headphones, TrendingUp } from "lucide-react";
 
 interface Statistics {
     bots: number;
@@ -23,33 +15,33 @@ interface Props {
 export default function AdminDashboard({ statistics }: Props) {
     const stats = [
         {
-            title: 'Total Members',
+            title: "Total Members",
             value: statistics.totalMembers,
-            description: 'Total server members',
+            description: "Total server members",
             icon: Users,
         },
         {
-            title: 'Human Members',
+            title: "Human Members",
             value: statistics.humans,
-            description: 'Members excluding bots',
+            description: "Members excluding bots",
             icon: UserRound,
         },
         {
-            title: 'Online Members',
+            title: "Online Members",
             value: statistics.online,
-            description: 'Currently online',
+            description: "Currently online",
             icon: Activity,
         },
         {
-            title: 'Members in Voice',
+            title: "Members in Voice",
             value: statistics.inVoice,
-            description: 'Currently in voice channels',
+            description: "Currently in voice channels",
             icon: Headphones,
         },
         {
-            title: 'Discord Bots',
+            title: "Discord Bots",
             value: statistics.bots,
-            description: 'Bots in the server',
+            description: "Bots in the server",
             icon: Bot,
         },
     ];
@@ -57,9 +49,7 @@ export default function AdminDashboard({ statistics }: Props) {
     return (
         <div className="space-y-8">
             <div>
-                <p className="text-sm font-medium text-sky-500">
-                    Overview
-                </p>
+                <p className="text-sm font-medium text-sky-500">Overview</p>
 
                 <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl">
                     Dashboard
@@ -74,9 +64,7 @@ export default function AdminDashboard({ statistics }: Props) {
             <div>
                 <div className="mb-5 flex items-center justify-between">
                     <div>
-                        <h2 className="text-lg font-bold text-slate-800">
-                            Discord Statistics
-                        </h2>
+                        <h2 className="text-lg font-bold text-slate-800">Discord Statistics</h2>
                         <p className="mt-1 text-xs text-slate-400">
                             Live community overview from Murphy Discord.
                         </p>
@@ -104,23 +92,16 @@ export default function AdminDashboard({ statistics }: Props) {
                                         <Icon size={22} />
                                     </div>
 
-                                    <TrendingUp
-                                        size={17}
-                                        className="text-sky-400"
-                                    />
+                                    <TrendingUp size={17} className="text-sky-400" />
                                 </div>
 
-                                <p className="mt-5 text-sm text-slate-500">
-                                    {stat.title}
-                                </p>
+                                <p className="mt-5 text-sm text-slate-500">{stat.title}</p>
 
                                 <h3 className="mt-1 text-3xl font-bold text-slate-800">
-                                    {stat.value.toLocaleString('id-ID')}
+                                    {stat.value.toLocaleString("id-ID")}
                                 </h3>
 
-                                <p className="mt-2 text-xs text-slate-400">
-                                    {stat.description}
-                                </p>
+                                <p className="mt-2 text-xs text-slate-400">{stat.description}</p>
                             </div>
                         );
                     })}
@@ -140,9 +121,8 @@ export default function AdminDashboard({ statistics }: Props) {
                     </h2>
 
                     <p className="mt-3 text-sm leading-7 text-slate-600">
-                        Manage your community, announcements, staff,
-                        events, and registrations through one centralized
-                        administration panel.
+                        Manage your community, announcements, staff, events, and registrations
+                        through one centralized administration panel.
                     </p>
                 </div>
             </div>

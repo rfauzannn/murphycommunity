@@ -1,10 +1,5 @@
-import { Head, Link, useForm } from '@inertiajs/react';
-import {
-    ArrowLeft,
-    FileText,
-    Send,
-    CheckCircle2,
-} from 'lucide-react';
+import { Head, Link, useForm } from "@inertiajs/react";
+import { ArrowLeft, FileText, Send, CheckCircle2 } from "lucide-react";
 
 interface FormField {
     id: number;
@@ -37,44 +32,31 @@ interface Props {
     availableDivisions: DiscordDivision[];
 }
 
-export default function FormSubmission({
-    form,
-    hasSubmitted,
-    availableDivisions,
-}: Props) {
+export default function FormSubmission({ form, hasSubmitted, availableDivisions }: Props) {
     const initialAnswers = Object.fromEntries(
-        form.fields.map((field) => [
-            field.name,
-            field.type === 'checkbox' ? [] : '',
-        ]),
+        form.fields.map((field) => [field.name, field.type === "checkbox" ? [] : ""]),
     );
 
     const { data, setData, post, processing, errors } = useForm({
-        division: '',
+        division: "",
         answers: initialAnswers as Record<string, string | string[]>,
     });
 
-    const isStaffRecruitment = form.type === 'staff_recruitment';
+    const isStaffRecruitment = form.type === "staff_recruitment";
 
     const handleChange = (name: string, value: string | string[]) => {
-        setData('answers', {
+        setData("answers", {
             ...data.answers,
             [name]: value,
         });
     };
 
-    const handleCheckbox = (
-        name: string,
-        option: string,
-        checked: boolean,
-    ) => {
+    const handleCheckbox = (name: string, option: string, checked: boolean) => {
         const current = (data.answers[name] as string[]) || [];
 
         handleChange(
             name,
-            checked
-                ? [...current, option]
-                : current.filter((item) => item !== option),
+            checked ? [...current, option] : current.filter((item) => item !== option),
         );
     };
 
@@ -90,67 +72,57 @@ export default function FormSubmission({
         const value = data.answers[field.name];
 
         const inputClass =
-            'w-full rounded-xl border border-sky-100 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100';
+            "w-full rounded-xl border border-sky-100 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-100";
 
         switch (field.type) {
-            case 'textarea':
+            case "textarea":
                 return (
                     <textarea
                         rows={5}
-                        value={(value as string) || ''}
-                        onChange={(e) =>
-                            handleChange(field.name, e.target.value)
-                        }
+                        value={(value as string) || ""}
+                        onChange={(e) => handleChange(field.name, e.target.value)}
                         placeholder="Tuliskan jawaban kamu..."
                         className={inputClass}
                     />
                 );
 
-            case 'email':
+            case "email":
                 return (
                     <input
                         type="email"
-                        value={(value as string) || ''}
-                        onChange={(e) =>
-                            handleChange(field.name, e.target.value)
-                        }
+                        value={(value as string) || ""}
+                        onChange={(e) => handleChange(field.name, e.target.value)}
                         placeholder="nama@email.com"
                         className={inputClass}
                     />
                 );
 
-            case 'number':
+            case "number":
                 return (
                     <input
                         type="number"
-                        value={(value as string) || ''}
-                        onChange={(e) =>
-                            handleChange(field.name, e.target.value)
-                        }
+                        value={(value as string) || ""}
+                        onChange={(e) => handleChange(field.name, e.target.value)}
                         placeholder="Masukkan angka"
                         className={inputClass}
                     />
                 );
 
-            case 'date':
+            case "date":
                 return (
                     <input
                         type="date"
-                        value={(value as string) || ''}
-                        onChange={(e) =>
-                            handleChange(field.name, e.target.value)
-                        }
+                        value={(value as string) || ""}
+                        onChange={(e) => handleChange(field.name, e.target.value)}
                         className={inputClass}
                     />
                 );
 
-            case 'select':
+            case "select":
                 return (
                     <select
-                        value={(value as string) || ''}
-                        onChange={(e) =>
-                            handleChange(field.name, e.target.value)
-                        }
+                        value={(value as string) || ""}
+                        onChange={(e) => handleChange(field.name, e.target.value)}
                         className={inputClass}
                     >
                         <option value="">Pilih jawaban</option>
@@ -162,7 +134,7 @@ export default function FormSubmission({
                     </select>
                 );
 
-            case 'radio':
+            case "radio":
                 return (
                     <div className="space-y-3">
                         {field.options?.map((option) => (
@@ -175,9 +147,7 @@ export default function FormSubmission({
                                     name={field.name}
                                     value={option}
                                     checked={value === option}
-                                    onChange={() =>
-                                        handleChange(field.name, option)
-                                    }
+                                    onChange={() => handleChange(field.name, option)}
                                     className="h-4 w-4 accent-sky-500"
                                 />
                                 {option}
@@ -186,7 +156,7 @@ export default function FormSubmission({
                     </div>
                 );
 
-            case 'checkbox':
+            case "checkbox":
                 return (
                     <div className="space-y-3">
                         {field.options?.map((option) => (
@@ -196,15 +166,9 @@ export default function FormSubmission({
                             >
                                 <input
                                     type="checkbox"
-                                    checked={(
-                                        (value as string[]) || []
-                                    ).includes(option)}
+                                    checked={((value as string[]) || []).includes(option)}
                                     onChange={(e) =>
-                                        handleCheckbox(
-                                            field.name,
-                                            option,
-                                            e.target.checked,
-                                        )
+                                        handleCheckbox(field.name, option, e.target.checked)
                                     }
                                     className="h-4 w-4 rounded accent-sky-500"
                                 />
@@ -218,10 +182,8 @@ export default function FormSubmission({
                 return (
                     <input
                         type="text"
-                        value={(value as string) || ''}
-                        onChange={(e) =>
-                            handleChange(field.name, e.target.value)
-                        }
+                        value={(value as string) || ""}
+                        onChange={(e) => handleChange(field.name, e.target.value)}
                         placeholder="Masukkan jawaban kamu..."
                         className={inputClass}
                     />
@@ -270,9 +232,7 @@ export default function FormSubmission({
                             <div className="mt-6 border-t border-sky-100 pt-5 text-xs text-slate-400">
                                 {form.fields.length} Pertanyaan
                                 <span className="mx-2">•</span>
-                                <span className="text-rose-500">
-                                    * Wajib diisi
-                                </span>
+                                <span className="text-rose-500">* Wajib diisi</span>
                             </div>
                         </div>
                     </div>
@@ -288,9 +248,8 @@ export default function FormSubmission({
                             </h2>
 
                             <p className="mt-3 text-sm leading-7 text-slate-500">
-                                Pendaftaran untuk formulir Oprec ini sudah
-                                pernah kamu kirim. Kamu tidak dapat mengirim
-                                pendaftaran kedua pada formulir yang sama.
+                                Pendaftaran untuk formulir Oprec ini sudah pernah kamu kirim. Kamu
+                                tidak dapat mengirim pendaftaran kedua pada formulir yang sama.
                             </p>
 
                             <Link
@@ -308,15 +267,12 @@ export default function FormSubmission({
                                     <div className="mb-5">
                                         <h2 className="text-base font-bold text-slate-800">
                                             Pilih Divisi yang Ingin Kamu Daftarkan
-                                            <span className="ml-1 text-rose-500">
-                                                *
-                                            </span>
+                                            <span className="ml-1 text-rose-500">*</span>
                                         </h2>
 
                                         <p className="mt-2 text-sm leading-6 text-slate-400">
-                                            Pilih satu divisi sesuai minat dan
-                                            kemampuan kamu. Setiap member hanya
-                                            dapat memilih satu divisi untuk
+                                            Pilih satu divisi sesuai minat dan kemampuan kamu.
+                                            Setiap member hanya dapat memilih satu divisi untuk
                                             formulir Oprec ini.
                                         </p>
                                     </div>
@@ -328,22 +284,17 @@ export default function FormSubmission({
                                                     key={division.id}
                                                     className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${
                                                         data.division === division.id
-                                                            ? 'border-sky-400 bg-sky-50'
-                                                            : 'border-sky-100 bg-white/70 hover:border-sky-300'
+                                                            ? "border-sky-400 bg-sky-50"
+                                                            : "border-sky-100 bg-white/70 hover:border-sky-300"
                                                     }`}
                                                 >
                                                     <input
                                                         type="radio"
                                                         name="division"
                                                         value={division.id}
-                                                        checked={
-                                                            data.division === division.id
-                                                        }
+                                                        checked={data.division === division.id}
                                                         onChange={() =>
-                                                            setData(
-                                                                'division',
-                                                                division.id,
-                                                            )
+                                                            setData("division", division.id)
                                                         }
                                                         className="h-4 w-4 accent-sky-500"
                                                     />
@@ -356,8 +307,8 @@ export default function FormSubmission({
                                         </div>
                                     ) : (
                                         <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-700">
-                                            Pilihan divisi belum tersedia.
-                                            Silakan hubungi administrator.
+                                            Pilihan divisi belum tersedia. Silakan hubungi
+                                            administrator.
                                         </p>
                                     )}
 
@@ -378,9 +329,7 @@ export default function FormSubmission({
                                         <h2 className="text-base font-bold text-slate-800">
                                             {index + 1}. {field.label}
                                             {field.is_required && (
-                                                <span className="ml-1 text-rose-500">
-                                                    *
-                                                </span>
+                                                <span className="ml-1 text-rose-500">*</span>
                                             )}
                                         </h2>
 
@@ -413,13 +362,12 @@ export default function FormSubmission({
                                     type="submit"
                                     disabled={
                                         processing ||
-                                        (isStaffRecruitment &&
-                                            availableDivisions.length === 0)
+                                        (isStaffRecruitment && availableDivisions.length === 0)
                                     }
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-500 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-200 transition hover:-translate-y-0.5 hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                     {processing ? (
-                                        'Mengirim...'
+                                        "Mengirim..."
                                     ) : (
                                         <>
                                             <Send size={17} />

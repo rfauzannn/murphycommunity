@@ -1,14 +1,6 @@
-import { Head, Link, router } from '@inertiajs/react';
-import { useState } from 'react';
-import {
-    ClipboardList,
-    Search,
-    Eye,
-    Clock,
-    CheckCircle2,
-    XCircle,
-    RotateCcw,
-} from 'lucide-react';
+import { Head, Link, router } from "@inertiajs/react";
+import { useState } from "react";
+import { ClipboardList, Search, Eye, Clock, CheckCircle2, XCircle, RotateCcw } from "lucide-react";
 
 interface FormItem {
     id: number;
@@ -51,39 +43,35 @@ interface Props {
 }
 
 const statusOptions = [
-    { value: '', label: 'Semua Status' },
-    { value: 'pending', label: 'Pending' },
-    { value: 'reviewing', label: 'Reviewing' },
-    { value: 'approved', label: 'Approved' },
-    { value: 'rejected', label: 'Rejected' },
+    { value: "", label: "Semua Status" },
+    { value: "pending", label: "Pending" },
+    { value: "reviewing", label: "Reviewing" },
+    { value: "approved", label: "Approved" },
+    { value: "rejected", label: "Rejected" },
 ];
 
 const statusStyle: Record<string, string> = {
-    pending: 'bg-amber-100 text-amber-700',
-    reviewing: 'bg-blue-100 text-blue-700',
-    approved: 'bg-emerald-100 text-emerald-700',
-    rejected: 'bg-red-100 text-red-700',
+    pending: "bg-amber-100 text-amber-700",
+    reviewing: "bg-blue-100 text-blue-700",
+    approved: "bg-emerald-100 text-emerald-700",
+    rejected: "bg-red-100 text-red-700",
 };
 
 const statusLabel: Record<string, string> = {
-    pending: 'Pending',
-    reviewing: 'Reviewing',
-    approved: 'Approved',
-    rejected: 'Rejected',
+    pending: "Pending",
+    reviewing: "Reviewing",
+    approved: "Approved",
+    rejected: "Rejected",
 };
 
-export default function SubmissionIndex({
-    submissions,
-    forms,
-    filters,
-}: Props) {
-    const [search, setSearch] = useState(filters.search ?? '');
-    const [status, setStatus] = useState(filters.status ?? '');
-    const [formId, setFormId] = useState(filters.form_id ?? '');
+export default function SubmissionIndex({ submissions, forms, filters }: Props) {
+    const [search, setSearch] = useState(filters.search ?? "");
+    const [status, setStatus] = useState(filters.status ?? "");
+    const [formId, setFormId] = useState(filters.form_id ?? "");
 
     const applyFilters = () => {
         router.get(
-            '/admin/form-submissions',
+            "/admin/form-submissions",
             {
                 search: search || undefined,
                 status: status || undefined,
@@ -97,20 +85,20 @@ export default function SubmissionIndex({
     };
 
     const resetFilters = () => {
-        setSearch('');
-        setStatus('');
-        setFormId('');
+        setSearch("");
+        setStatus("");
+        setFormId("");
 
-        router.get('/admin/form-submissions');
+        router.get("/admin/form-submissions");
     };
 
     const formatDate = (date: string) =>
-        new Date(date).toLocaleString('id-ID', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
+        new Date(date).toLocaleString("id-ID", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
         });
 
     return (
@@ -119,15 +107,10 @@ export default function SubmissionIndex({
 
             <div className="space-y-6">
                 <div>
-                    <p className="text-sm font-medium text-sky-600">
-                        Form Management
-                    </p>
-                    <h1 className="mt-1 text-2xl font-bold text-slate-800">
-                        Form Submissions
-                    </h1>
+                    <p className="text-sm font-medium text-sky-600">Form Management</p>
+                    <h1 className="mt-1 text-2xl font-bold text-slate-800">Form Submissions</h1>
                     <p className="mt-1 text-sm text-slate-500">
-                        Kelola dan tinjau semua pengajuan yang masuk melalui
-                        Form Center Murphy.
+                        Kelola dan tinjau semua pengajuan yang masuk melalui Form Center Murphy.
                     </p>
                 </div>
 
@@ -138,9 +121,7 @@ export default function SubmissionIndex({
                                 <ClipboardList size={21} />
                             </div>
                             <div>
-                                <p className="text-sm text-slate-500">
-                                    Total Submission
-                                </p>
+                                <p className="text-sm text-slate-500">Total Submission</p>
                                 <p className="text-2xl font-bold text-slate-800">
                                     {submissions.total}
                                 </p>
@@ -154,14 +135,11 @@ export default function SubmissionIndex({
                                 <Clock size={21} />
                             </div>
                             <div>
-                                <p className="text-sm text-slate-500">
-                                    Pending di halaman ini
-                                </p>
+                                <p className="text-sm text-slate-500">Pending di halaman ini</p>
                                 <p className="text-2xl font-bold text-slate-800">
                                     {
-                                        submissions.data.filter(
-                                            (item) => item.status === 'pending',
-                                        ).length
+                                        submissions.data.filter((item) => item.status === "pending")
+                                            .length
                                     }
                                 </p>
                             </div>
@@ -174,9 +152,7 @@ export default function SubmissionIndex({
                                 <CheckCircle2 size={21} />
                             </div>
                             <div>
-                                <p className="text-sm text-slate-500">
-                                    Total Data
-                                </p>
+                                <p className="text-sm text-slate-500">Total Data</p>
                                 <p className="text-2xl font-bold text-slate-800">
                                     {submissions.total}
                                 </p>
@@ -195,9 +171,7 @@ export default function SubmissionIndex({
                             <input
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                onKeyDown={(e) =>
-                                    e.key === 'Enter' && applyFilters()
-                                }
+                                onKeyDown={(e) => e.key === "Enter" && applyFilters()}
                                 placeholder="Cari nama atau judul form..."
                                 className="w-full rounded-xl border border-slate-200 py-3 pr-4 pl-10 text-sm outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
                             />
@@ -209,10 +183,7 @@ export default function SubmissionIndex({
                             className="rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-sky-400"
                         >
                             {statusOptions.map((option) => (
-                                <option
-                                    key={option.value}
-                                    value={option.value}
-                                >
+                                <option key={option.value} value={option.value}>
                                     {option.label}
                                 </option>
                             ))}
@@ -251,9 +222,7 @@ export default function SubmissionIndex({
 
                 <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm">
                     <div className="border-b border-slate-100 px-5 py-4">
-                        <h2 className="font-bold text-slate-800">
-                            Daftar Pengajuan
-                        </h2>
+                        <h2 className="font-bold text-slate-800">Daftar Pengajuan</h2>
                         <p className="mt-1 text-xs text-slate-500">
                             {submissions.total} pengajuan ditemukan
                         </p>
@@ -261,16 +230,12 @@ export default function SubmissionIndex({
 
                     {submissions.data.length === 0 ? (
                         <div className="px-5 py-16 text-center">
-                            <ClipboardList
-                                size={40}
-                                className="mx-auto text-slate-300"
-                            />
+                            <ClipboardList size={40} className="mx-auto text-slate-300" />
                             <p className="mt-3 font-semibold text-slate-700">
                                 Belum ada submission
                             </p>
                             <p className="mt-1 text-sm text-slate-400">
-                                Pengajuan yang dikirim melalui Form Center akan
-                                muncul di sini.
+                                Pengajuan yang dikirim melalui Form Center akan muncul di sini.
                             </p>
                         </div>
                     ) : (
@@ -282,30 +247,24 @@ export default function SubmissionIndex({
                                         <th className="px-5 py-4">Nama Form</th>
                                         <th className="px-5 py-4">Tanggal</th>
                                         <th className="px-5 py-4">Status</th>
-                                        <th className="px-5 py-4 text-right">
-                                            Aksi
-                                        </th>
+                                        <th className="px-5 py-4 text-right">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100">
                                     {submissions.data.map((item) => (
-                                        <tr
-                                            key={item.id}
-                                            className="hover:bg-sky-50/50"
-                                        >
+                                        <tr key={item.id} className="hover:bg-sky-50/50">
                                             <td className="px-5 py-4">
                                                 <p className="font-semibold text-slate-800">
                                                     {item.submitter_name ||
                                                         item.user?.name ||
-                                                        'Pengguna'}
+                                                        "Pengguna"}
                                                 </p>
                                                 <p className="mt-1 text-xs text-slate-400">
-                                                    {item.submitter_email ||
-                                                        'Email tidak tersedia'}
+                                                    {item.submitter_email || "Email tidak tersedia"}
                                                 </p>
                                             </td>
                                             <td className="px-5 py-4 font-medium text-slate-700">
-                                                {item.form?.title || '-'}
+                                                {item.form?.title || "-"}
                                             </td>
                                             <td className="px-5 py-4 whitespace-nowrap text-slate-500">
                                                 {formatDate(item.created_at)}
@@ -313,14 +272,11 @@ export default function SubmissionIndex({
                                             <td className="px-5 py-4">
                                                 <span
                                                     className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                                                        statusStyle[
-                                                            item.status
-                                                        ] ||
-                                                        'bg-slate-100 text-slate-600'
+                                                        statusStyle[item.status] ||
+                                                        "bg-slate-100 text-slate-600"
                                                     }`}
                                                 >
-                                                    {statusLabel[item.status] ||
-                                                        item.status}
+                                                    {statusLabel[item.status] || item.status}
                                                 </span>
                                             </td>
                                             <td className="px-5 py-4 text-right">
@@ -342,8 +298,7 @@ export default function SubmissionIndex({
                     {submissions.last_page > 1 && (
                         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-5 py-4">
                             <p className="text-xs text-slate-500">
-                                Halaman {submissions.current_page} dari{' '}
-                                {submissions.last_page}
+                                Halaman {submissions.current_page} dari {submissions.last_page}
                             </p>
                             <div className="flex flex-wrap gap-1">
                                 {submissions.links.map((link, index) => (
@@ -358,8 +313,8 @@ export default function SubmissionIndex({
                                         }
                                         className={`rounded-lg px-3 py-2 text-xs ${
                                             link.active
-                                                ? 'bg-sky-600 text-white'
-                                                : 'border border-slate-200 text-slate-600 hover:bg-slate-50'
+                                                ? "bg-sky-600 text-white"
+                                                : "border border-slate-200 text-slate-600 hover:bg-slate-50"
                                         } disabled:cursor-not-allowed disabled:opacity-40`}
                                         dangerouslySetInnerHTML={{
                                             __html: link.label,

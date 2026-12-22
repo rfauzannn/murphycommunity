@@ -1,15 +1,6 @@
-
-import { Head, Link } from '@inertiajs/react';
-import { useState } from 'react';
-import {
-    FileText,
-    ArrowRight,
-    Clock,
-    ClipboardList,
-    X,
-    LogIn,
-    MessageCircle,
-} from 'lucide-react';
+import { Head, Link } from "@inertiajs/react";
+import { useState } from "react";
+import { FileText, ArrowRight, Clock, ClipboardList, X, LogIn, MessageCircle } from "lucide-react";
 
 interface FormItem {
     id: number;
@@ -60,8 +51,8 @@ export default function FormCenter({ forms, auth }: Props) {
                         </h1>
 
                         <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-500 md:text-lg">
-                            Temukan berbagai formulir pendaftaran, pengajuan,
-                            dan kolaborasi bersama Murphy Community.
+                            Temukan berbagai formulir pendaftaran, pengajuan, dan kolaborasi bersama
+                            Murphy Community.
                         </p>
                     </div>
 
@@ -80,17 +71,14 @@ export default function FormCenter({ forms, auth }: Props) {
                                         />
                                     ) : (
                                         <div className="flex h-44 items-center justify-center bg-gradient-to-br from-sky-100 via-blue-50 to-white">
-                                            <FileText
-                                                size={48}
-                                                className="text-sky-300"
-                                            />
+                                            <FileText size={48} className="text-sky-300" />
                                         </div>
                                     )}
 
                                     <div className="p-6">
                                         <div className="mb-4 flex items-center justify-between gap-3">
                                             <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-700">
-                                                {item.category || 'General'}
+                                                {item.category || "General"}
                                             </span>
 
                                             <span className="flex items-center gap-1 text-xs text-slate-400">
@@ -105,7 +93,7 @@ export default function FormCenter({ forms, auth }: Props) {
 
                                         <p className="mt-3 min-h-12 text-sm leading-6 text-slate-500">
                                             {item.description ||
-                                                'Silakan buka formulir ini untuk melihat informasi lebih lanjut.'}
+                                                "Silakan buka formulir ini untuk melihat informasi lebih lanjut."}
                                         </p>
 
                                         <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
@@ -115,21 +103,25 @@ export default function FormCenter({ forms, auth }: Props) {
                                                 {item.closed_at ? (
                                                     <div className="flex flex-col">
                                                         <span>
-                                                            Ditutup{' '}
-                                                            {new Date(item.closed_at).toLocaleDateString('id-ID', {
-                                                                day: '2-digit',
-                                                                month: 'long',
-                                                                year: 'numeric',
+                                                            Ditutup{" "}
+                                                            {new Date(
+                                                                item.closed_at,
+                                                            ).toLocaleDateString("id-ID", {
+                                                                day: "2-digit",
+                                                                month: "long",
+                                                                year: "numeric",
                                                             })}
                                                         </span>
 
                                                         <span>
-                                                            Pukul{' '}
-                                                            {new Date(item.closed_at).toLocaleTimeString('id-ID', {
-                                                                hour: '2-digit',
-                                                                minute: '2-digit',
+                                                            Pukul{" "}
+                                                            {new Date(
+                                                                item.closed_at,
+                                                            ).toLocaleTimeString("id-ID", {
+                                                                hour: "2-digit",
+                                                                minute: "2-digit",
                                                                 hour12: false,
-                                                            })}{' '}
+                                                            })}{" "}
                                                             WIB
                                                         </span>
                                                     </div>
@@ -162,8 +154,8 @@ export default function FormCenter({ forms, auth }: Props) {
                             </h2>
 
                             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
-                                Saat ini belum ada formulir yang dibuka.
-                                Silakan kunjungi kembali halaman ini nanti.
+                                Saat ini belum ada formulir yang dibuka. Silakan kunjungi kembali
+                                halaman ini nanti.
                             </p>
                         </div>
                     )}
@@ -196,9 +188,8 @@ export default function FormCenter({ forms, auth }: Props) {
                         </h2>
 
                         <p className="mt-3 text-center text-sm leading-7 text-slate-500">
-                            Silakan login menggunakan akun Discord kamu
-                            terlebih dahulu untuk mengisi formulir Murphy
-                            Community.
+                            Silakan login menggunakan akun Discord kamu terlebih dahulu untuk
+                            mengisi formulir Murphy Community.
                         </p>
 
                         <a

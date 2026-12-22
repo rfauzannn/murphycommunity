@@ -1,18 +1,18 @@
-import inertia from '@inertiajs/vite';
-import { wayfinder } from '@laravel/vite-plugin-wayfinder';
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
-import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
-import { defineConfig, lazyPlugins } from 'vite-plus';
+import inertia from "@inertiajs/vite";
+import { wayfinder } from "@laravel/vite-plugin-wayfinder";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import laravel from "laravel-vite-plugin";
+import { bunny } from "laravel-vite-plugin/fonts";
+import { defineConfig, lazyPlugins } from "vite-plus";
 
 export default defineConfig({
     plugins: lazyPlugins(() => [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.tsx'],
+            input: ["resources/css/app.css", "resources/js/app.tsx"],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
+                bunny("Instrument Sans", {
                     weights: [400, 500, 600],
                 }),
             ],
@@ -25,27 +25,24 @@ export default defineConfig({
         }),
     ]),
     server: {
-        host: '127.0.0.1',
+        host: "127.0.0.1",
         port: 5173,
         strictPort: true,
 
         cors: {
-            origin: [
-                'http://localhost:8000',
-                'http://127.0.0.1:8000',
-            ],
+            origin: ["http://localhost:8000", "http://127.0.0.1:8000"],
         },
         hmr: {
-            host: '127.0.0.1',
+            host: "127.0.0.1",
         },
 
         watch: {
             ignored: [
-                '**/.agents/**',
-                '**/.claude/**',
-                '**/.cursor/**',
-                '**/.junie/**',
-                '**/vendor/**',
+                "**/.agents/**",
+                "**/.claude/**",
+                "**/.cursor/**",
+                "**/.junie/**",
+                "**/vendor/**",
             ],
         },
     },

@@ -1,5 +1,5 @@
-import { Head, Link, router, useForm } from '@inertiajs/react';
-import { useState } from 'react';
+import { Head, Link, router, useForm } from "@inertiajs/react";
+import { useState } from "react";
 import {
     ArrowLeft,
     Plus,
@@ -16,7 +16,7 @@ import {
     Mail,
     AlignLeft,
     ChevronDown,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface FormField {
     id: number;
@@ -56,20 +56,17 @@ interface FieldData {
 }
 
 const inputClass =
-    'w-full rounded-xl border border-sky-100 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100';
+    "w-full rounded-xl border border-sky-100 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100";
 
-const fieldTypeInfo: Record<
-    string,
-    { label: string; icon: React.ElementType }
-> = {
-    text: { label: 'Teks Singkat', icon: Type },
-    textarea: { label: 'Paragraf', icon: AlignLeft },
-    email: { label: 'Email', icon: Mail },
-    number: { label: 'Angka', icon: Hash },
-    date: { label: 'Tanggal', icon: Calendar },
-    select: { label: 'Dropdown', icon: ChevronDown },
-    radio: { label: 'Pilihan Tunggal', icon: List },
-    checkbox: { label: 'Pilihan Ganda', icon: List },
+const fieldTypeInfo: Record<string, { label: string; icon: React.ElementType }> = {
+    text: { label: "Teks Singkat", icon: Type },
+    textarea: { label: "Paragraf", icon: AlignLeft },
+    email: { label: "Email", icon: Mail },
+    number: { label: "Angka", icon: Hash },
+    date: { label: "Tanggal", icon: Calendar },
+    select: { label: "Dropdown", icon: ChevronDown },
+    radio: { label: "Pilihan Tunggal", icon: List },
+    checkbox: { label: "Pilihan Ganda", icon: List },
 };
 
 export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
@@ -77,18 +74,16 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
     const [editingField, setEditingField] = useState<FormField | null>(null);
 
     const fieldForm = useForm<FieldData>({
-        label: '',
-        name: '',
-        description: '',
-        type: 'text',
+        label: "",
+        name: "",
+        description: "",
+        type: "text",
         options: [],
         is_required: false,
         sort_order: formItem.fields.length,
     });
 
-    const needsOptions = ['select', 'radio', 'checkbox'].includes(
-        fieldForm.data.type,
-    );
+    const needsOptions = ["select", "radio", "checkbox"].includes(fieldForm.data.type);
 
     const closeModal = () => {
         setShowModal(false);
@@ -103,10 +98,10 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
         fieldForm.clearErrors();
 
         fieldForm.setData({
-            label: '',
-            name: '',
-            description: '',
-            type: 'text',
+            label: "",
+            name: "",
+            description: "",
+            type: "text",
             options: [],
             is_required: false,
             sort_order: formItem.fields.length,
@@ -122,7 +117,7 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
         fieldForm.setData({
             label: field.label,
             name: field.name,
-            description: field.description ?? '',
+            description: field.description ?? "",
             type: field.type,
             options: field.options ?? [],
             is_required: field.is_required,
@@ -141,8 +136,8 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                 : value
                       .toLowerCase()
                       .trim()
-                      .replace(/[^a-z0-9]+/g, '_')
-                      .replace(/^_|_$/g, ''),
+                      .replace(/[^a-z0-9]+/g, "_")
+                      .replace(/^_|_$/g, ""),
         }));
     };
 
@@ -150,28 +145,28 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
         fieldForm.setData((previous) => ({
             ...previous,
             type: value,
-            options: ['select', 'radio', 'checkbox'].includes(value)
+            options: ["select", "radio", "checkbox"].includes(value)
                 ? previous.options.length > 0
                     ? previous.options
-                    : ['']
+                    : [""]
                 : [],
         }));
     };
 
     const addOption = () => {
-        fieldForm.setData('options', [...fieldForm.data.options, '']);
+        fieldForm.setData("options", [...fieldForm.data.options, ""]);
     };
 
     const updateOption = (index: number, value: string) => {
         const options = [...fieldForm.data.options];
         options[index] = value;
 
-        fieldForm.setData('options', options);
+        fieldForm.setData("options", options);
     };
 
     const removeOption = (index: number) => {
         fieldForm.setData(
-            'options',
+            "options",
             fieldForm.data.options.filter((_, i) => i !== index),
         );
     };
@@ -182,7 +177,7 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
         const payload = {
             ...fieldForm.data,
             options: needsOptions
-                ? fieldForm.data.options.filter((option) => option.trim() !== '')
+                ? fieldForm.data.options.filter((option) => option.trim() !== "")
                 : [],
         };
 
@@ -192,40 +187,23 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
         };
 
         if (editingField) {
-            router.put(
-                `/admin/forms/${formItem.id}/fields/${editingField.id}`,
-                payload,
-                options,
-            );
+            router.put(`/admin/forms/${formItem.id}/fields/${editingField.id}`, payload, options);
         } else {
-            router.post(
-                `/admin/forms/${formItem.id}/fields`,
-                payload,
-                options,
-            );
+            router.post(`/admin/forms/${formItem.id}/fields`, payload, options);
         }
     };
 
     const handleDelete = (field: FormField) => {
-        if (
-            !confirm(
-                `Yakin ingin menghapus pertanyaan "${field.label}"?`,
-            )
-        ) {
+        if (!confirm(`Yakin ingin menghapus pertanyaan "${field.label}"?`)) {
             return;
         }
 
-        router.delete(
-            `/admin/forms/${formItem.id}/fields/${field.id}`,
-            {
-                preserveScroll: true,
-            },
-        );
+        router.delete(`/admin/forms/${formItem.id}/fields/${field.id}`, {
+            preserveScroll: true,
+        });
     };
 
-    const sortedFields = [...formItem.fields].sort(
-        (a, b) => a.sort_order - b.sort_order,
-    );
+    const sortedFields = [...formItem.fields].sort((a, b) => a.sort_order - b.sort_order);
 
     return (
         <>
@@ -244,20 +222,16 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
 
                         <div>
                             <div className="flex flex-wrap items-center gap-2">
-                                <h1 className="text-2xl font-bold text-slate-800">
-                                    Form Builder
-                                </h1>
+                                <h1 className="text-2xl font-bold text-slate-800">Form Builder</h1>
 
                                 <span
                                     className={`rounded-full px-3 py-1 text-xs font-semibold ${
                                         formItem.is_published
-                                            ? 'bg-emerald-50 text-emerald-600'
-                                            : 'bg-slate-100 text-slate-500'
+                                            ? "bg-emerald-50 text-emerald-600"
+                                            : "bg-slate-100 text-slate-500"
                                     }`}
                                 >
-                                    {formItem.is_published
-                                        ? 'Published'
-                                        : 'Draft'}
+                                    {formItem.is_published ? "Published" : "Draft"}
                                 </span>
                             </div>
 
@@ -284,13 +258,10 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                         </div>
 
                         <div className="min-w-0 flex-1">
-                            <h2 className="text-lg font-bold text-slate-800">
-                                {formItem.title}
-                            </h2>
+                            <h2 className="text-lg font-bold text-slate-800">{formItem.title}</h2>
 
                             <p className="mt-1 text-sm text-slate-500">
-                                {formItem.description ||
-                                    'Belum ada deskripsi formulir.'}
+                                {formItem.description || "Belum ada deskripsi formulir."}
                             </p>
 
                             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -312,9 +283,7 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                 <div className="rounded-2xl border border-sky-100 bg-white shadow-sm">
                     <div className="flex items-center justify-between border-b border-sky-50 px-5 py-4">
                         <div>
-                            <h2 className="font-bold text-slate-800">
-                                Daftar Pertanyaan
-                            </h2>
+                            <h2 className="font-bold text-slate-800">Daftar Pertanyaan</h2>
                             <p className="mt-1 text-xs text-slate-500">
                                 Atur pertanyaan yang akan diisi oleh anggota.
                             </p>
@@ -328,11 +297,10 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                     <div className="space-y-3 p-5">
                         {sortedFields.length > 0 ? (
                             sortedFields.map((field, index) => {
-                                const typeInfo =
-                                    fieldTypeInfo[field.type] ?? {
-                                        label: field.type,
-                                        icon: FileText,
-                                    };
+                                const typeInfo = fieldTypeInfo[field.type] ?? {
+                                    label: field.type,
+                                    icon: FileText,
+                                };
 
                                 const Icon = typeInfo.icon;
 
@@ -381,38 +349,23 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                                                         </span>
                                                     </div>
 
-                                                    {field.options &&
-                                                        field.options.length >
-                                                            0 && (
-                                                            <div className="mt-3 flex flex-wrap gap-2">
-                                                                {field.options.map(
-                                                                    (
-                                                                        option,
-                                                                        i,
-                                                                    ) => (
-                                                                        <span
-                                                                            key={
-                                                                                i
-                                                                            }
-                                                                            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600"
-                                                                        >
-                                                                            {
-                                                                                option
-                                                                            }
-                                                                        </span>
-                                                                    ),
-                                                                )}
-                                                            </div>
-                                                        )}
+                                                    {field.options && field.options.length > 0 && (
+                                                        <div className="mt-3 flex flex-wrap gap-2">
+                                                            {field.options.map((option, i) => (
+                                                                <span
+                                                                    key={i}
+                                                                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600"
+                                                                >
+                                                                    {option}
+                                                                </span>
+                                                            ))}
+                                                        </div>
+                                                    )}
                                                 </div>
 
                                                 <div className="flex shrink-0 gap-2">
                                                     <button
-                                                        onClick={() =>
-                                                            openEditModal(
-                                                                field,
-                                                            )
-                                                        }
+                                                        onClick={() => openEditModal(field)}
                                                         title="Edit pertanyaan"
                                                         className="rounded-lg bg-sky-50 p-2.5 text-sky-600 transition hover:bg-sky-100"
                                                     >
@@ -420,9 +373,7 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                                                     </button>
 
                                                     <button
-                                                        onClick={() =>
-                                                            handleDelete(field)
-                                                        }
+                                                        onClick={() => handleDelete(field)}
                                                         title="Hapus pertanyaan"
                                                         className="rounded-lg bg-red-50 p-2.5 text-red-500 transition hover:bg-red-100"
                                                     >
@@ -445,8 +396,7 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                                 </h3>
 
                                 <p className="mt-1 text-sm text-slate-400">
-                                    Mulai susun formulir dengan menambahkan
-                                    pertanyaan pertama.
+                                    Mulai susun formulir dengan menambahkan pertanyaan pertama.
                                 </p>
 
                                 <button
@@ -462,8 +412,8 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
 
                     <div className="border-t border-sky-50 px-5 py-4">
                         <p className="text-xs text-slate-400">
-                            Perubahan pertanyaan akan langsung tersimpan
-                            setelah admin menekan tombol simpan.
+                            Perubahan pertanyaan akan langsung tersimpan setelah admin menekan
+                            tombol simpan.
                         </p>
                     </div>
                 </div>
@@ -476,9 +426,7 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
                             <div>
                                 <h2 className="text-lg font-bold text-slate-800">
-                                    {editingField
-                                        ? 'Edit Pertanyaan'
-                                        : 'Tambah Pertanyaan'}
+                                    {editingField ? "Edit Pertanyaan" : "Tambah Pertanyaan"}
                                 </h2>
 
                                 <p className="mt-1 text-xs text-slate-500">
@@ -506,9 +454,7 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
 
                                 <input
                                     value={fieldForm.data.label}
-                                    onChange={(e) =>
-                                        handleLabelChange(e.target.value)
-                                    }
+                                    onChange={(e) => handleLabelChange(e.target.value)}
                                     className={inputClass}
                                     placeholder="Contoh: Siapa nama lengkap kamu?"
                                 />
@@ -528,19 +474,13 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
 
                                 <input
                                     value={fieldForm.data.name}
-                                    onChange={(e) =>
-                                        fieldForm.setData(
-                                            'name',
-                                            e.target.value,
-                                        )
-                                    }
+                                    onChange={(e) => fieldForm.setData("name", e.target.value)}
                                     className={inputClass}
                                     placeholder="nama_lengkap"
                                 />
 
                                 <p className="mt-1 text-xs text-slate-400">
-                                    Digunakan sebagai identitas jawaban di
-                                    database.
+                                    Digunakan sebagai identitas jawaban di database.
                                 </p>
 
                                 {fieldForm.errors.name && (
@@ -559,10 +499,7 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                                 <textarea
                                     value={fieldForm.data.description}
                                     onChange={(e) =>
-                                        fieldForm.setData(
-                                            'description',
-                                            e.target.value,
-                                        )
+                                        fieldForm.setData("description", e.target.value)
                                     }
                                     rows={2}
                                     className={inputClass}
@@ -578,11 +515,10 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
 
                                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                                     {fieldTypes.map((type) => {
-                                        const info =
-                                            fieldTypeInfo[type] ?? {
-                                                label: type,
-                                                icon: FileText,
-                                            };
+                                        const info = fieldTypeInfo[type] ?? {
+                                            label: type,
+                                            icon: FileText,
+                                        };
 
                                         const Icon = info.icon;
 
@@ -590,13 +526,11 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                                             <button
                                                 key={type}
                                                 type="button"
-                                                onClick={() =>
-                                                    handleTypeChange(type)
-                                                }
+                                                onClick={() => handleTypeChange(type)}
                                                 className={`flex items-center gap-2 rounded-xl border p-3 text-left text-xs font-semibold transition ${
                                                     fieldForm.data.type === type
-                                                        ? 'border-sky-400 bg-sky-50 text-sky-700 ring-2 ring-sky-100'
-                                                        : 'border-slate-100 text-slate-600 hover:border-sky-200 hover:bg-sky-50/30'
+                                                        ? "border-sky-400 bg-sky-50 text-sky-700 ring-2 ring-sky-100"
+                                                        : "border-slate-100 text-slate-600 hover:border-sky-200 hover:bg-sky-50/30"
                                                 }`}
                                             >
                                                 <Icon size={17} />
@@ -622,42 +556,31 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                                         </label>
 
                                         <p className="mt-1 text-xs text-slate-500">
-                                            Tambahkan pilihan yang dapat
-                                            dipilih oleh pengisi.
+                                            Tambahkan pilihan yang dapat dipilih oleh pengisi.
                                         </p>
                                     </div>
 
                                     <div className="space-y-2">
-                                        {fieldForm.data.options.map(
-                                            (option, index) => (
-                                                <div
-                                                    key={index}
-                                                    className="flex items-center gap-2"
-                                                >
-                                                    <input
-                                                        value={option}
-                                                        onChange={(e) =>
-                                                            updateOption(
-                                                                index,
-                                                                e.target.value,
-                                                            )
-                                                        }
-                                                        className={inputClass}
-                                                        placeholder={`Pilihan ${index + 1}`}
-                                                    />
+                                        {fieldForm.data.options.map((option, index) => (
+                                            <div key={index} className="flex items-center gap-2">
+                                                <input
+                                                    value={option}
+                                                    onChange={(e) =>
+                                                        updateOption(index, e.target.value)
+                                                    }
+                                                    className={inputClass}
+                                                    placeholder={`Pilihan ${index + 1}`}
+                                                />
 
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            removeOption(index)
-                                                        }
-                                                        className="rounded-lg bg-red-50 p-2.5 text-red-500 hover:bg-red-100"
-                                                    >
-                                                        <X size={17} />
-                                                    </button>
-                                                </div>
-                                            ),
-                                        )}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => removeOption(index)}
+                                                    className="rounded-lg bg-red-50 p-2.5 text-red-500 hover:bg-red-100"
+                                                >
+                                                    <X size={17} />
+                                                </button>
+                                            </div>
+                                        ))}
                                     </div>
 
                                     <button
@@ -688,10 +611,7 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                                     min="0"
                                     value={fieldForm.data.sort_order}
                                     onChange={(e) =>
-                                        fieldForm.setData(
-                                            'sort_order',
-                                            Number(e.target.value),
-                                        )
+                                        fieldForm.setData("sort_order", Number(e.target.value))
                                     }
                                     className={inputClass}
                                 />
@@ -704,10 +624,7 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                                         type="checkbox"
                                         checked={fieldForm.data.is_required}
                                         onChange={(e) =>
-                                            fieldForm.setData(
-                                                'is_required',
-                                                e.target.checked,
-                                            )
+                                            fieldForm.setData("is_required", e.target.checked)
                                         }
                                         className="h-4 w-4 rounded border-sky-300 text-sky-500 focus:ring-sky-400"
                                     />
@@ -718,8 +635,8 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                                         </strong>
 
                                         <span className="text-xs text-slate-500">
-                                            Pengisi harus menjawab pertanyaan
-                                            ini sebelum mengirim formulir.
+                                            Pengisi harus menjawab pertanyaan ini sebelum mengirim
+                                            formulir.
                                         </span>
                                     </span>
                                 </label>
@@ -743,10 +660,10 @@ export default function FormBuilder({ form: formItem, fieldTypes }: Props) {
                                     <Save size={16} />
 
                                     {fieldForm.processing
-                                        ? 'Menyimpan...'
+                                        ? "Menyimpan..."
                                         : editingField
-                                          ? 'Simpan Perubahan'
-                                          : 'Tambah Pertanyaan'}
+                                          ? "Simpan Perubahan"
+                                          : "Tambah Pertanyaan"}
                                 </button>
                             </div>
                         </form>

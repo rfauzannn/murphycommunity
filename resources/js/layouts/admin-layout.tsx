@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, router, usePage } from '@inertiajs/react';
+import { useState } from "react";
+import { Link, router, usePage } from "@inertiajs/react";
 import {
     LayoutDashboard,
     Users,
@@ -12,7 +12,7 @@ import {
     X,
     LogOut,
     Cloud,
-} from 'lucide-react';
+} from "lucide-react";
 
 type AuthUser = {
     name: string;
@@ -29,62 +29,56 @@ type PageProps = {
 
 const navigation = [
     {
-        title: 'Overview',
-        href: '/admin/dashboard',
+        title: "Overview",
+        href: "/admin/dashboard",
         icon: LayoutDashboard,
     },
     {
-        title: 'Members',
-        href: '/admin/members',
+        title: "Members",
+        href: "/admin/members",
         icon: Users,
     },
     {
-        title: 'Announcements',
-        href: '/admin/announcements',
+        title: "Announcements",
+        href: "/admin/announcements",
         icon: Megaphone,
     },
     {
-        title: 'Staff Management',
-        href: '/admin/staff',
+        title: "Staff Management",
+        href: "/admin/staff",
         icon: ShieldCheck,
     },
     {
-        title: 'Events',
-        href: '/admin/events',
+        title: "Events",
+        href: "/admin/events",
         icon: CalendarDays,
     },
     {
-        title: 'Form Center',
-        href: '/admin/forms',
+        title: "Form Center",
+        href: "/admin/forms",
         icon: ClipboardList,
     },
     {
-        title: 'Settings',
-        href: '/admin/settings',
+        title: "Settings",
+        href: "/admin/settings",
         icon: Settings,
     },
 ];
 
 const roleLabels: Record<string, string> = {
-    murphy_official_staff: '★ Murphy Official Staff',
-    official_seasonal_staff: '◉ Official Seasonal Staff',
+    murphy_official_staff: "★ Murphy Official Staff",
+    official_seasonal_staff: "◉ Official Seasonal Staff",
 };
 
-export default function AdminLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
     const { url, props } = usePage<PageProps>();
     const user = props.auth?.user;
     const [mobileOpen, setMobileOpen] = useState(false);
 
-    const currentRole = user?.role
-        ? roleLabels[user.role] ?? user.role
-        : 'Staff';
+    const currentRole = user?.role ? (roleLabels[user.role] ?? user.role) : "Staff";
 
     const isActive = (href: string) => {
-        if (href === '/admin/dashboard') {
+        if (href === "/admin/dashboard") {
             return url === href;
         }
 
@@ -92,7 +86,7 @@ export default function AdminLayout({
     };
 
     const handleLogout = () => {
-        router.post('/logout');
+        router.post("/logout");
     };
 
     return (
@@ -110,7 +104,7 @@ export default function AdminLayout({
             {/* Sidebar */}
             <aside
                 className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-sky-100 bg-white/90 shadow-xl shadow-sky-100/50 backdrop-blur-xl transition-transform duration-300 lg:translate-x-0 ${
-                    mobileOpen ? 'translate-x-0' : '-translate-x-full'
+                    mobileOpen ? "translate-x-0" : "-translate-x-full"
                 }`}
             >
                 {/* Brand */}
@@ -121,12 +115,8 @@ export default function AdminLayout({
                         </div>
 
                         <div>
-                            <h1 className="font-bold tracking-tight text-slate-800">
-                                Murphy
-                            </h1>
-                            <p className="text-xs text-sky-500">
-                                Community Admin
-                            </p>
+                            <h1 className="font-bold tracking-tight text-slate-800">Murphy</h1>
+                            <p className="text-xs text-sky-500">Community Admin</p>
                         </div>
                     </Link>
 
@@ -157,8 +147,8 @@ export default function AdminLayout({
                                     onClick={() => setMobileOpen(false)}
                                     className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all ${
                                         active
-                                            ? 'bg-gradient-to-r from-sky-500 to-blue-500 text-white shadow-md shadow-sky-200'
-                                            : 'text-slate-500 hover:bg-sky-50 hover:text-sky-600'
+                                            ? "bg-gradient-to-r from-sky-500 to-blue-500 text-white shadow-md shadow-sky-200"
+                                            : "text-slate-500 hover:bg-sky-50 hover:text-sky-600"
                                     }`}
                                 >
                                     <Icon size={19} />
@@ -172,9 +162,7 @@ export default function AdminLayout({
                 {/* Sidebar footer */}
                 <div className="border-t border-sky-100 p-4">
                     <div className="rounded-2xl bg-gradient-to-br from-sky-50 to-blue-50 p-4">
-                        <p className="text-xs font-semibold text-sky-700">
-                            Murphy Community
-                        </p>
+                        <p className="text-xs font-semibold text-sky-700">Murphy Community</p>
                         <p className="mt-1 text-[11px] text-slate-500">
                             Manage your community in one place.
                         </p>
@@ -208,11 +196,9 @@ export default function AdminLayout({
                     <div className="flex items-center gap-3">
                         <div className="hidden text-right sm:block">
                             <p className="text-sm font-semibold text-slate-700">
-                                {user?.discord_username || user?.name || 'Staff'}
+                                {user?.discord_username || user?.name || "Staff"}
                             </p>
-                            <p className="text-[11px] text-sky-600">
-                                {currentRole}
-                            </p>
+                            <p className="text-[11px] text-sky-600">{currentRole}</p>
                         </div>
 
                         {user?.discord_avatar ? (
@@ -223,7 +209,7 @@ export default function AdminLayout({
                             />
                         ) : (
                             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-100 font-bold text-sky-600">
-                                {user?.name?.charAt(0) ?? 'M'}
+                                {user?.name?.charAt(0) ?? "M"}
                             </div>
                         )}
 
@@ -240,9 +226,7 @@ export default function AdminLayout({
 
                 {/* Page content */}
                 <main className="p-4 sm:p-6 lg:p-8">
-                    <div className="mx-auto w-full max-w-7xl">
-                        {children}
-                    </div>
+                    <div className="mx-auto w-full max-w-7xl">{children}</div>
                 </main>
             </div>
         </div>
