@@ -3,29 +3,41 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
+        'created_by',
         'title',
         'slug',
         'description',
-        'cover_image',
-        'start_at',
-        'end_at',
+        'banner',
         'location',
-        'registration_url',
+        'starts_at',
+        'ends_at',
+        'registration_opens_at',
+        'registration_closes_at',
+        'capacity',
         'status',
-        'created_by',
+        'registration_open',
+        'requires_registration',
     ];
 
     protected function casts(): array
     {
         return [
-            'start_at' => 'datetime',
-            'end_at' => 'datetime',
+            'starts_at' => 'datetime',
+            'ends_at' => 'datetime',
+            'registration_opens_at' => 'datetime',
+            'registration_closes_at' => 'datetime',
+            'registration_open' => 'boolean',
+            'capacity' => 'integer',
+            'requires_registration' => 'boolean',
         ];
     }
 
@@ -34,8 +46,13 @@ class Event extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function galleries(): HasMany
+    public function questions(): HasMany
     {
-        return $this->hasMany(Gallery::class);
+        return $this->hasMany(EventQuestion::class)->orderBy('order');
+    }
+
+    public function registrations(): HasMany
+    {
+        return $this->hasMany(EventRegistration::class);
     }
 }

@@ -39,9 +39,16 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
-            ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
-        ];
+            'user' => $request->user()
+                ? [
+                    'id' => $request->user()->id,
+                    'name' => $request->user()->name,
+                    'discord_username' => $request->user()->discord_username,
+                    'discord_global_name' => $request->user()->discord_global_name,
+                    'discord_avatar' => $request->user()->discord_avatar,
+                ]
+                : null,
+        ],
+    ];
     }
 }

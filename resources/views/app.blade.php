@@ -19,8 +19,7 @@
             })();
         </script>
 
-        {{-- Inline style to set the HTML background color based on our theme in app.css --}}
-        <style>
+        {{-- Inline style to set the HTML background color based on our theme in app.css --}}        <style>
             html {
                 background-color: oklch(1 0 0);
             }
@@ -35,9 +34,8 @@
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
         @fonts
-
         @viteReactRefresh
-        @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        @vite(['resources/css/app.css', 'resources/js/app.tsx'])
         <x-inertia::head>
             <title>{{ config('app.name', 'Laravel') }}</title>
         </x-inertia::head>

@@ -3,63 +3,41 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+use Inertia\Inertia;
+use Inertia\Response;
+use Throwable;
 
 class MemberController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): Response
     {
-        //
-    }
+        $members = [];
+        $available = false;
+        $error = null;
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+        try {
+            $response = Http::timeout(20)
+                ->withHeaders([
+                    'X-API-Secret' => config('services.discord.members_api_secret'),
+                ])
+                ->get(config('services.discord.members_api_url'));
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+            if ($response->successful() && $response->json('success')) {
+                $members = $response->json('members', []);
+                $available = true;
+            } else {
+                $error = 'Gagal mengambil data anggota Discord.';
+            }
+        } catch (Throwable $e) {
+            report($e);
+            $error = 'Members API tidak dapat dihubungi.';
+        }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return Inertia::render('admin/members/index', [
+            'members' => $members,
+            'available' => $available,
+            'error' => $error,
+        ]);
     }
 }

@@ -1,27 +1,52 @@
 import { createInertiaApp } from '@inertiajs/react';
+import type React from 'react';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
+import AdminLayout from '@/layouts/admin-layout';
+import MurphyLayout from '@/layouts/murphy-layout';
+import forms from './pages/forms';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
-    layout: (name) => {
-        switch (true) {
-            case name === 'welcome':
-                return null;
-            case name.startsWith('auth/'):
-                return AuthLayout;
-            case name.startsWith('settings/'):
-                return [AppLayout, SettingsLayout];
-            default:
-                return AppLayout;
+
+    resolve: async (name) => {
+        const pages = import.meta.glob<{ default: React.ComponentType<any> }>(
+            './pages/**/*.tsx',
+        );
+
+        const page = pages[`./pages/${name}.tsx`];
+
+        if (!page) {
+            throw new Error(`Halaman Inertia tidak ditemukan: ${name}`);
         }
+
+        const module = await page();
+
+        return module.default;
     },
+
+    layout: (name) => {
+    switch (true) {
+        case name.startsWith('admin/'):
+            return AdminLayout;
+
+        case name.startsWith('auth/'):
+            return AuthLayout;
+
+        case name.startsWith('settings/'):
+            return [AppLayout, SettingsLayout];
+
+        default:
+            return MurphyLayout;
+    }
+},
+
     strictMode: true,
     withApp(app) {
         return (

@@ -141,3 +141,54 @@
         @apply bg-background text-foreground;
     }
 }
+
+
+/* Desktop */
+#home {
+    background-size: cover;
+    background-position: center 0%;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    #home {
+        background-position: center 0%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    #home {
+        background-size: auto 100%;
+        background-position: center top;
+    }
+}
+
+@keyframes textFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-text-fade {
+    animation: textFade 0.7s ease-in-out;
+}
+
+@keyframes bgScroll {
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0%);
+    }
+}
+
+.animate-bg-scroll {
+    animation: bgScroll 20s linear infinite;
+}

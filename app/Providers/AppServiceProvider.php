@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Facades\Event;
+use SocialiteProviders\Manager\SocialiteWasCalled;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,10 +24,14 @@ class AppServiceProvider extends ServiceProvider
      * Bootstrap any application services.
      */
     public function boot(): void
-    {
-        $this->configureDefaults();
+    {   
+        Event::listen(function (SocialiteWasCalled $event) {
+        $event->extendSocialite(
+            'discord',
+            \SocialiteProviders\Discord\Provider::class
+        );
+    });
     }
-
     /**
      * Configure default behaviors for production-ready applications.
      */
